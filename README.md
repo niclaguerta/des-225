@@ -45,7 +45,7 @@ To add new artwork, each figure becomes an entry in `icons.js` holding its SVG p
 
 ## Credits
 
-Silhouettes from the "very serious designers" and "very serious athletes" artworks.
+Silhouettes from the "very serious designers", "very serious athletes" and "very yeehaw" artworks.
 
 ## Run locally
 
