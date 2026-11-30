@@ -57,4 +57,18 @@ const SCENES = [
       { icon: "boxer", floor: 805 },
       { icon: "canoeist", floor: 797 },
   ]},
+  { name: "Very Productive", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
+      { icon: "dogWalker", floor: 720 },
+      { icon: "dishwasher", floor: 724 },
+      { icon: "vacuumer", floor: 725 },
+      { icon: "groceryCarrier", floor: 723 },
+  ]},
+  // The ghost's wavy hem is cut a little higher so it meets the floor across its width
+  { name: "Very Spooky", asDrawn: true, fullWidth: true, floor: 763, figures: [
+      { icon: "superhero", floor: 763 },
+      { icon: "witch", floor: 763 },
+      { icon: "ghost", floor: 758 },
+      { icon: "vampire", floor: 763 },
+      { icon: "zombie", floor: 761 },
+  ]},
 ];
