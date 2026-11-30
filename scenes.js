@@ -72,4 +72,10 @@ const SCENES = [
       { icon: "vampire", floor: 763 },
       { icon: "zombie", floor: 761 },
   ]},
+  // Like the cowboys: the floor runs across the widest part of the knights' feet in the stirrups
+  // (y = 610; the toes reach 621), and the horses' legs go off screen
+  { name: "Very Chivalrous", asDrawn: true, fullWidth: true, floor: 610, figures: [
+      { icon: "knightLeft" },
+      { icon: "knightRight" },
+  ]},
 ];
