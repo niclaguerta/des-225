@@ -30,8 +30,9 @@ const SCENES = [
       { icon: "vSit" },
       { icon: "kneelingSideBend" },
   ]},
-  // Floor at the riders' feet (y = 612), like the old horse pose: the horses' legs go off screen
-  { name: "Very Yeehaw", asDrawn: true, fullWidth: true, floor: 612, spacing: 0.85, figures: [
+  // Floor across the widest part of the riders' feet (y = 597; the toe tips reach 612), so the feet
+  // sit flat on the bottom edge. Like the old horse pose, the horses' legs go off screen.
+  { name: "Very Yeehaw", asDrawn: true, fullWidth: true, floor: 597, spacing: 0.85, figures: [
       { icon: "hatWaveRider" },
       { icon: "lassoRider" },
   ]},
