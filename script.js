@@ -207,7 +207,7 @@ function playSceneSound(scene) {
 }, true));
 SCENES.forEach(sceneSound); // load every sound up front so each starts right away
 
-// Timer tick: a short beep each time the timer counts down a second. tick.mp3 holds four beeps
+// Timer tick: a short beep on each of the last 5 seconds before the photo. tick.mp3 holds four beeps
 // a second apart, so only the first one (TICK_LENGTH seconds) is played each time.
 const tickSound = Object.assign(new Audio("assets/sounds/tick.mp3"), { preload: "auto" });
 const TICK_VOLUME = 0.35; // relative to SOUND_VOLUME, so the ticks sit under the scene sounds
@@ -254,9 +254,9 @@ function updateTimer() {
   timerEl.classList.toggle("urgent", !paused && secs <= 5);
   timerRing.style.strokeDashoffset = RING_LEN * (1 - remaining / (SCENE_SECONDS * 1000));
   showCountdown(!paused && camReady && remaining > 0 && secs <= COUNTDOWN ? secs : null);
-  // Beep when the number changes; not on the scene's first second (its sound plays) or at 0 (the shutter does)
+  // Beep on each of the last 5 seconds (5, 4, 3, 2, 1) as the number changes; at 0 the shutter plays instead
   if (!paused && remaining > 0 && secs !== lastTickSecs) {
-    if (lastTickSecs !== null && secs < SCENE_SECONDS) playTick();
+    if (lastTickSecs !== null && secs <= COUNTDOWN) playTick();
     lastTickSecs = secs;
   }
 }
