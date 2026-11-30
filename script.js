@@ -33,7 +33,10 @@ const iconCache = {};
 function iconData(name) {
   if (iconCache[name]) return iconCache[name];
   if (!ICONS[name]) throw new Error(`No icon called "${name}" in icons.js`);
-  const d = ICONS[name];
+  // An icon is path data, or { d, evenodd: true } when its holes are cut with the even-odd fill rule
+  const entry = ICONS[name];
+  const d = typeof entry === "string" ? entry : entry.d;
+  const rule = entry.evenodd ? "evenodd" : "nonzero";
   const svg = el("svg", { width: 0, height: 0, style: "position:absolute;visibility:hidden" }, document.body);
   const box = el("path", { d }, svg).getBBox();
   svg.remove();
@@ -42,7 +45,7 @@ function iconData(name) {
   const w = Math.ceil(box.width * R) + 2, h = Math.ceil(box.height * R) + 2;
   const ctx = Object.assign(document.createElement("canvas"), { width: w, height: h }).getContext("2d", { willReadFrequently: true });
   ctx.setTransform(R, 0, 0, R, 1 - box.x * R, 1 - box.y * R);
-  ctx.fill(new Path2D(d));
+  ctx.fill(new Path2D(d), rule);
   const px = ctx.getImageData(0, 0, w, h).data;
   const rows = []; // [y, xLeft, xRight] in icon units
   for (let r = 0; r < h; r++) {
@@ -53,14 +56,14 @@ function iconData(name) {
       rows.push([box.y + (r - 0.5) / R, toX(lo), toX(hi + 1)]);
     }
   }
-  return (iconCache[name] = { d, box, rows });
+  return (iconCache[name] = { d, rule, box, rows });
 }
 
 // Scale an icon so its top-to-floor span is h, centre it on x = 0 and stand it on y = 0.
 // fig.floor / fig.top (in the icon's own units) move those lines in, so anything below the
 // floor or above the top goes off screen.
 function placeIcon(fig) {
-  const { d, box, rows } = iconData(fig.icon);
+  const { d, rule, box, rows } = iconData(fig.icon);
   const floor = fig.floor ?? box.y + box.height;
   const top = fig.top ?? box.y;
   const s = (fig.h || ICON_H) / (floor - top);
@@ -70,7 +73,7 @@ function placeIcon(fig) {
     const xa = sx * a + m[4], xb = sx * b + m[4];
     return [s * y + m[5], Math.min(xa, xb), Math.max(xa, xb)];
   });
-  return { d, m, spans };
+  return { d, rule, m, spans };
 }
 
 // Horizontal extent of a figure in thin height bands, so neighbours can tuck together
@@ -99,7 +102,7 @@ function layoutPacked(scene) {
     }
     if (x === -Infinity) x = Math.max(...sky.values()) - prof.x0 + GAP;
     for (const [b, [, hi]] of prof.bands) sky.set(b, Math.max(sky.get(b) ?? -Infinity, hi + x));
-    return { d: icon.d, m: icon.m, x, x0: prof.x0 + x, x1: prof.x1 + x };
+    return { d: icon.d, rule: icon.rule, m: icon.m, x, x0: prof.x0 + x, x1: prof.x1 + x };
   });
   return {
     placed,
@@ -123,7 +126,7 @@ function layoutAsDrawn(scene) {
   const mid = (Math.min(...icons.map((i) => i.box.x)) + Math.max(...icons.map((i) => i.box.x + i.box.width))) / 2;
   const placed = icons.map((i) => {
     const dx = (i.box.x + i.box.width / 2 - mid) * (k - 1); // move each figure's centre toward the middle
-    return { d: i.d, m, x: s * dx, x0: s * (i.box.x + dx), x1: s * (i.box.x + i.box.width + dx) };
+    return { d: i.d, rule: i.rule, m, x: s * dx, x0: s * (i.box.x + dx), x1: s * (i.box.x + i.box.width + dx) };
   });
   return {
     placed,
@@ -146,11 +149,11 @@ function renderScene(scene) {
   // Centre the group and frame it tightly: top of the tallest figure to the floor (the screen's bottom edge)
   const shift = -(x0 + x1) / 2;
   const boil = el("g", { filter: "url(#boil-fig)" }, svg); // hand-drawn wobble (see index.html)
-  placed.forEach(({ d, m, x }, i) => {
+  placed.forEach(({ d, rule, m, x }, i) => {
     // Outer group positions the figure; inner group animates (a CSS transform would override the position)
     const pos = el("g", { transform: `translate(${x + shift} 0)` }, boil);
     const g = el("g", { class: "figure", style: `--i:${i}` }, pos);
-    el("path", { d, transform: `matrix(${m.join(" ")})` }, g);
+    el("path", { d, "fill-rule": rule, transform: `matrix(${m.join(" ")})` }, g);
   });
 
   const w = x1 - x0;

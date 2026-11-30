@@ -30,4 +30,10 @@ const SCENES = [
       { icon: "jump" },
       { icon: "heelKick" },
   ]},
+  { name: "Very Serious Athletes", asDrawn: true, fullWidth: true, floor: 795, spacing: 0.8, figures: [
+      { icon: "barbellLift" },
+      { icon: "sideLunge" },
+      { icon: "vSit" },
+      { icon: "kneelingSideBend" },
+  ]},
 ];

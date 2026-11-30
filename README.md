@@ -45,7 +45,7 @@ To add new artwork, each figure becomes an entry in `icons.js` holding its SVG p
 
 ## Credits
 
-Silhouettes from "the coolest mfa cohort" artwork.
+Silhouettes from the "the coolest mfa cohort" and "very serious athletes" artworks.
 
 ## Run locally
 
