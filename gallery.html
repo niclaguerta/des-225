@@ -59,12 +59,15 @@
     .card {
       background: var(--cream);
       border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--ink); /* follows the rounded corners */
       padding: 10px 10px 12px;
     }
-    .thumb { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-    .thumb:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
-    .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); transition: filter 0.15s; }
+    /* The photo is a button, so it would pick up the pill-shaped button shadow; give it a
+       rounded-rectangle shadow that matches the photo's own corners instead */
+    .thumb { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; box-shadow: 4px 4px 0 var(--ink); cursor: zoom-in; }
+    .thumb:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 12px; }
+    .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); border-radius: 12px; transition: filter 0.15s; }
     .thumb:hover img { filter: brightness(1.08); }
 
     /* ---------- Quick view ---------- */
@@ -91,6 +94,7 @@
       max-width: 100%;
       background: var(--cream);
       border: 3px solid var(--ink);
+      border-radius: 24px;
       box-shadow: 8px 8px 0 var(--ink);
       padding: 12px 12px 14px;
       animation: pop-in 0.25s cubic-bezier(.34, 1.56, .64, 1);
@@ -100,6 +104,7 @@
       max-width: 100%;
       max-height: calc(100vh - 2 * clamp(16px, 3vw, 40px) - 110px);
       background: var(--ink);
+      border-radius: 14px;
     }
     .viewer .meta { font-size: 1.05rem; }
     .round {
