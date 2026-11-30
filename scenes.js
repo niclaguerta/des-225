@@ -52,11 +52,10 @@ const SCENES = [
   ]},
   // Skier: rotated in icons.js so the skis lie level on the floor. Canoeist: floor at the bottom of
   // the canoe (they sit in it), so the paddle blade dips below the edge like into water.
-  { name: "Very Sporty", asDrawn: true, fullWidth: true, floor: 805, spacing: 0.95, figures: [
+  { name: "Very Sporty", asDrawn: true, fullWidth: true, floor: 805, spacing: 0.85, figures: [
       { icon: "skier", floor: 802 },
       { icon: "boxer", floor: 805 },
       { icon: "canoeist", floor: 797 },
-      { icon: "archer", floor: 806 },
   ]},
   { name: "Very Productive", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
       { icon: "dogWalker", floor: 720 },
