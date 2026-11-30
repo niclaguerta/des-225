@@ -1,6 +1,6 @@
 /*
-  SCENES — each scene is a name (read aloud by screen readers, and used in the gallery and
-  photo file names) and a list of figures.
+  SCENES — each scene is a name (shown as the title at the top of the screen, and used in the
+  gallery and photo file names) and a list of figures.
     icon:  a name from icons.js
     flip:  mirror the icon left/right
     h:     height (optional; default 210). Figures in one scene share the same floor.
@@ -20,7 +20,7 @@
 */
 
 const SCENES = [
-  { name: "The coolest MFA cohort", asDrawn: true, fullWidth: true, floor: 718, spacing: 0.72, figures: [
+  { name: "Very Serious Designers", asDrawn: true, fullWidth: true, floor: 718, spacing: 0.72, figures: [
       { icon: "star" },
       { icon: "sideBend" },
       { icon: "flex" },

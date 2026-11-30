@@ -30,6 +30,26 @@ body {
 }
 .filters { position: absolute; width: 0; height: 0; }
 
+/* ---------- Scene title (top centre, between the timer and the buttons) ---------- */
+/* It sits above the stage rather than over it, so tall figures shrink to make room instead of hiding it */
+.scene-title {
+  flex-shrink: 0;
+  align-self: center;
+  max-width: calc(100% - 2 * clamp(130px, 13vw, 210px));
+  margin: clamp(16px, 3vh, 32px) 0 0;
+  font-family: "Bagel Fat One", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  text-align: center;
+  color: var(--cream);
+  -webkit-text-stroke: 5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
+}
+.scene-title.pop { animation: title-in 0.5s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes title-in { from { transform: translateY(-12px) scale(0.85); opacity: 0; } }
+
 /* ---------- Silhouette stage ---------- */
 .stage {
   flex: 1;
@@ -254,7 +274,7 @@ body {
 .is-fullscreen.idle .fs-btn { opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .figure, .countdown-num.tick, .photo, .cam-badge, .cam-rec, .vf-rec { animation: none; }
+  .scene-title.pop, .figure, .countdown-num.tick, .photo, .cam-badge, .cam-rec, .vf-rec { animation: none; }
   .viewfinder { transition: none; }
   .bg { filter: none; }
 }

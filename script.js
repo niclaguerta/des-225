@@ -133,7 +133,13 @@ function layoutAsDrawn(scene) {
   };
 }
 
+const sceneTitle = document.getElementById("sceneTitle");
+
 function renderScene(scene) {
+  sceneTitle.textContent = scene.name;
+  sceneTitle.classList.remove("pop");
+  void sceneTitle.offsetWidth; // restart the pop for each new scene
+  sceneTitle.classList.add("pop");
   const svg = el("svg", { role: "img", "aria-label": scene.name, preserveAspectRatio: "xMidYMax meet" });
   const { placed, x0, x1, h } = scene.asDrawn ? layoutAsDrawn(scene) : layoutPacked(scene);
 
