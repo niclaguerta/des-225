@@ -9,7 +9,7 @@ The page cycles through silhouette scenes for people to match.
 | Key | Action |
 | --- | --- |
 | → / ← | Next / previous scene (swipe on touch screens) |
-| Space, or the ⏸ button (top right) | Pause / resume the timer and turn the camera off / on |
+| Space, or the ⏸ button (top right) | Pause / resume the timer and turn the camera off / on (pose sounds keep playing) |
 | F | Fullscreen (Esc to exit) |
 | M | Mute / unmute the scene sounds |
 
@@ -17,7 +17,7 @@ Each scene lasts 20 seconds. Change `SCENE_SECONDS` at the top of `script.js` to
 
 ## Sounds
 
-Each scene plays a short sound once when it starts (the `sound` in `scenes.js`, a file in `assets/sounds/`). A camera shutter sound plays with the flash when the photo is taken. A soft blip marks each of the last 5 seconds before the photo (`TICK_VOLUME` sets how loud, `TICK_LENGTH` how long). Press **M** to mute or unmute. To make one sound louder or quieter, add `volume` to its scene (for example `volume: 0.5`); `SOUND_VOLUME` at the top of the sound section in `script.js` sets the overall level.
+Each scene plays a short sound once when it starts (the `sound` in `scenes.js`, a file in `assets/sounds/`). A camera shutter sound plays with the flash when the photo is taken (`SHUTTER_BOOST` turns it up, since the recording is quiet). A soft blip marks each of the last 5 seconds before the photo (`TICK_VOLUME` sets how loud, `TICK_LENGTH` how long). Press **M** to mute or unmute. To make one sound louder or quieter, add `volume` to its scene (for example `volume: 0.5`); `SOUND_VOLUME` at the top of the sound section in `script.js` sets the overall level.
 
 Browsers don't play sound until someone has clicked or pressed a key on the page. At the exhibit, click anywhere or press a key once after opening the installation (and again after an auto-update reload if the sound doesn't come back). To skip this entirely, start Chrome with the `--autoplay-policy=no-user-gesture-required` option.
 

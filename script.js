@@ -195,7 +195,7 @@ function stopSound() {
 function playSceneSound(scene) {
   stopSound();
   const audio = sceneSound(scene);
-  if (!audio || muted || paused) return;
+  if (!audio || muted) return; // plays even while paused, e.g. when flipping scenes with the arrow keys
   audio.volume = Math.min(1, SOUND_VOLUME * (scene.volume ?? 1));
   audio.currentTime = 0;
   currentSound = audio;
@@ -342,9 +342,7 @@ function togglePause() {
   paused = !paused;
   if (paused) cameraOff();
   else cameraOn();
-  // Pausing pauses the scene's sound too; resuming picks it up if it hadn't finished
-  if (paused) currentSound?.pause();
-  else if (currentSound && !currentSound.ended && !muted) currentSound.play().catch(() => {});
+  // The pose sounds keep playing while paused (only M mutes them)
   document.body.classList.toggle("is-paused", paused);
   pauseBtn.setAttribute("aria-pressed", paused);
   pauseBtn.setAttribute("aria-label", paused ? "Resume timer and camera" : "Pause timer and camera");
@@ -368,10 +366,31 @@ function showCountdown(n) {
 // Camera shutter sound, played with the flash (muted by M like the scene sounds)
 const shutterSound = Object.assign(new Audio("assets/sounds/shutter.mp3"), { preload: "auto" });
 const SHUTTER_START = 0.5; // seconds; the file opens with ~0.56s of silence, so skip it to click with the flash
+// The shutter recording is very quiet, and a plain <audio> can't go past 100%, so it runs through the
+// browser's audio mixer with this much extra gain (its loudest point is ~17% of full, so up to ~5 is safe).
+const SHUTTER_BOOST = 2.5;
+let shutterMixer = null;
+function boostShutter() {
+  if (shutterMixer) return;
+  try {
+    shutterMixer = new AudioContext();
+    const gain = shutterMixer.createGain();
+    gain.gain.value = SHUTTER_BOOST;
+    shutterMixer.createMediaElementSource(shutterSound).connect(gain).connect(shutterMixer.destination);
+  } catch (err) {
+    shutterMixer = null; // no audio mixer: the shutter just plays at its normal level
+  }
+}
+// The mixer may only start after a click or key press, so set it up on the first one
+["pointerdown", "keydown"].forEach((type) => document.addEventListener(type, () => {
+  boostShutter();
+  shutterMixer?.resume();
+}, true));
 
 // Grab the current camera frame, mirrored like a selfie so it lines up with the silhouette
 function takePhoto() {
   if (!muted) {
+    shutterMixer?.resume();
     shutterSound.volume = SOUND_VOLUME;
     shutterSound.currentTime = SHUTTER_START;
     shutterSound.play().catch(() => {});
