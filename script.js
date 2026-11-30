@@ -335,8 +335,17 @@ function showCountdown(n) {
   countdownNum.classList.add("tick");
 }
 
+// Camera shutter sound, played with the flash (muted by M like the scene sounds)
+const shutterSound = Object.assign(new Audio("assets/sounds/shutter.mp3"), { preload: "auto" });
+const SHUTTER_START = 0.5; // seconds; the file opens with ~0.56s of silence, so skip it to click with the flash
+
 // Grab the current camera frame, mirrored like a selfie so it lines up with the silhouette
 function takePhoto() {
+  if (!muted) {
+    shutterSound.volume = SOUND_VOLUME;
+    shutterSound.currentTime = SHUTTER_START;
+    shutterSound.play().catch(() => {});
+  }
   const w = cam.videoWidth, h = cam.videoHeight;
   const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
   const ctx = canvas.getContext("2d");
