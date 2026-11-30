@@ -109,8 +109,9 @@ function layoutPacked(scene) {
   };
 }
 
-// Keep the figures exactly where the artwork put them, all at one scale. scene.floor / scene.top
+// Keep the figures where the artwork put them, all at one scale. scene.floor / scene.top
 // (in the artwork's own units) work like a figure's floor / top; by default the lowest foot is the floor.
+// scene.spacing below 1 slides the figures closer together (they may overlap), so the group fits bigger.
 function layoutAsDrawn(scene) {
   const icons = scene.figures.map((f) => iconData(f.icon));
   const top = scene.top ?? Math.min(...icons.map((i) => i.box.y));
@@ -118,10 +119,16 @@ function layoutAsDrawn(scene) {
   const h = scene.h || ICON_H;
   const s = h / (floor - top);
   const m = [s, 0, 0, s, 0, -s * floor];
+  const k = scene.spacing ?? 1;
+  const mid = (Math.min(...icons.map((i) => i.box.x)) + Math.max(...icons.map((i) => i.box.x + i.box.width))) / 2;
+  const placed = icons.map((i) => {
+    const dx = (i.box.x + i.box.width / 2 - mid) * (k - 1); // move each figure's centre toward the middle
+    return { d: i.d, m, x: s * dx, x0: s * (i.box.x + dx), x1: s * (i.box.x + i.box.width + dx) };
+  });
   return {
-    placed: icons.map((i) => ({ d: i.d, m, x: 0 })),
-    x0: s * Math.min(...icons.map((i) => i.box.x)),
-    x1: s * Math.max(...icons.map((i) => i.box.x + i.box.width)),
+    placed,
+    x0: Math.min(...placed.map((p) => p.x0)),
+    x1: Math.max(...placed.map((p) => p.x1)),
     h,
   };
 }
