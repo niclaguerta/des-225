@@ -20,15 +20,9 @@
 */
 
 const SCENES = [
-  { name: "Very Serious Designers", asDrawn: true, fullWidth: true, floor: 718, spacing: 0.72, figures: [
-      { icon: "star" },
-      { icon: "sideBend" },
-      { icon: "flex" },
-      { icon: "squat" },
-      { icon: "overheadBalance" },
-      { icon: "lowLunge" },
-      { icon: "jump" },
-      { icon: "heelKick" },
+  // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further
+  { name: "Very Serious Designers", asDrawn: true, fullWidth: true, floor: 822, figures: [
+      { icon: "designersGroup" },
   ]},
   { name: "Very Serious Athletes", asDrawn: true, fullWidth: true, floor: 795, spacing: 0.8, figures: [
       { icon: "barbellLift" },
