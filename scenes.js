@@ -36,4 +36,11 @@ const SCENES = [
       { icon: "hatWaveRider" },
       { icon: "lassoRider" },
   ]},
+  // Floor a few units above the soles' rounded bottoms (837), so every foot meets the edge flat
+  { name: "Very Responsible Adults", asDrawn: true, fullWidth: true, floor: 833, spacing: 0.8, figures: [
+      { icon: "bottleDrinker" },
+      { icon: "pointDancer" },
+      { icon: "handsUp" },
+      { icon: "cupToast" },
+  ]},
 ];
