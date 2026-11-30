@@ -207,20 +207,29 @@ function playSceneSound(scene) {
 }, true));
 SCENES.forEach(sceneSound); // load every sound up front so each starts right away
 
-// Timer tick: a short beep on each of the last 5 seconds before the photo. tick.mp3 holds four beeps
-// a second apart, so only the first one (TICK_LENGTH seconds) is played each time.
+// Timer tick: a soft blip on each of the last 5 seconds before the photo. tick.mp3 holds four long,
+// flat beeps a second apart, so only the start of the first is played, faded out quickly so it
+// sounds like a gentle blip rather than an alarm.
 const tickSound = Object.assign(new Audio("assets/sounds/tick.mp3"), { preload: "auto" });
-const TICK_VOLUME = 0.35; // relative to SOUND_VOLUME, so the ticks sit under the scene sounds
-const TICK_LENGTH = 0.55;
-let tickStop;
+const TICK_VOLUME = 0.15; // relative to SOUND_VOLUME; the beep is much louder than the other sounds
+const TICK_LENGTH = 0.18; // seconds of beep per tick
+const TICK_FADE = 0.08;   // the last part of that, faded to silence
+let tickFade;
 let lastTickSecs = null;
 function playTick() {
   if (muted) return;
-  tickSound.volume = SOUND_VOLUME * TICK_VOLUME;
+  clearInterval(tickFade);
+  const full = SOUND_VOLUME * TICK_VOLUME;
+  tickSound.volume = full;
   tickSound.currentTime = 0;
   tickSound.play().catch(() => {});
-  clearTimeout(tickStop);
-  tickStop = setTimeout(() => tickSound.pause(), TICK_LENGTH * 1000);
+  const start = performance.now();
+  tickFade = setInterval(() => {
+    const t = (performance.now() - start) / 1000;
+    if (t >= TICK_LENGTH) { tickSound.pause(); clearInterval(tickFade); return; }
+    const fadeFrom = TICK_LENGTH - TICK_FADE;
+    tickSound.volume = t <= fadeFrom ? full : full * (1 - (t - fadeFrom) / TICK_FADE);
+  }, 15);
 }
 
 /* ---------- Scene switching + timer ---------- */
