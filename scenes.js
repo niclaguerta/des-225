@@ -38,9 +38,9 @@ const SCENES = [
       { icon: "lassoRider" },
   ]},
   // Floor a few units above the soles' rounded bottoms (837), so every foot meets the edge flat
+  // A trio: the pointing dancer was taken out, and the drinker slides over (dx) to close the gap
   { name: "Very Responsible Adults", asDrawn: true, fullWidth: true, floor: 833, spacing: 0.9, figures: [
-      { icon: "bottleDrinker" },
-      { icon: "pointDancer" },
+      { icon: "bottleDrinker", dx: 350 },
       { icon: "handsUp" },
       { icon: "cupToast" },
   ]},
@@ -78,4 +78,8 @@ const SCENES = [
       { icon: "knightLeft" },
       { icon: "knightRight" },
   ]},
+  // Solo scenes: one figure (props included), standing at full height
+  { name: "Very Creative", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
+  { name: "Very Nurturing", asDrawn: true, floor: 679, figures: [{ icon: "plantWaterer" }] },
+  { name: "Very Busy", asDrawn: true, floor: 679, figures: [{ icon: "deskWorker" }] },
 ];

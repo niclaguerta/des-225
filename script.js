@@ -125,9 +125,13 @@ function layoutAsDrawn(scene) {
   const h = scene.h || ICON_H;
   const s = h / (floor - top);
   const k = scene.spacing ?? 1;
-  const mid = (Math.min(...icons.map((i) => i.box.x)) + Math.max(...icons.map((i) => i.box.x + i.box.width))) / 2;
+  // fig.dx slides a figure sideways (artwork units), e.g. to close the gap left by a removed figure
+  const shifts = scene.figures.map((f) => f.dx ?? 0);
+  const mid = (Math.min(...icons.map((i, n) => i.box.x + shifts[n])) +
+               Math.max(...icons.map((i, n) => i.box.x + i.box.width + shifts[n]))) / 2;
   const placed = icons.map((i, n) => {
-    const dx = (i.box.x + i.box.width / 2 - mid) * (k - 1); // move each figure's centre toward the middle
+    const cx = i.box.x + i.box.width / 2 + shifts[n];
+    const dx = shifts[n] + (cx - mid) * (k - 1); // own shift, then move the centre toward the middle
     const m = [s, 0, 0, s, 0, s * (dys[n] - floor)];
     return { d: i.d, rule: i.rule, m, x: s * dx, x0: s * (i.box.x + dx), x1: s * (i.box.x + i.box.width + dx) };
   });
