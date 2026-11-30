@@ -336,6 +336,18 @@ function cameraOff() {
 
 cameraOn();
 
+/* ---------- Mute (button or M): turns every sound off and on ---------- */
+const muteBtn = document.getElementById("muteBtn");
+function toggleMute() {
+  muted = !muted;
+  if (muted) stopSound();
+  document.body.classList.toggle("is-muted", muted);
+  muteBtn.setAttribute("aria-pressed", muted);
+  muteBtn.setAttribute("aria-label", muted ? "Unmute sounds" : "Mute sounds");
+  muteBtn.title = muted ? "Unmute (M)" : "Mute (M)";
+}
+muteBtn.addEventListener("click", () => { toggleMute(); muteBtn.blur(); });
+
 /* ---------- Pause (button or Space): stops the timer and turns the camera off ---------- */
 const pauseBtn = document.getElementById("pauseBtn");
 function togglePause() {
@@ -421,10 +433,7 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     togglePause();
   } else if (e.key === "f" || e.key === "F") toggleFullscreen();
-  else if (e.key === "m" || e.key === "M") {
-    muted = !muted;
-    if (muted) stopSound();
-  }
+  else if (e.key === "m" || e.key === "M") toggleMute();
 });
 
 // Swipe left/right on touch screens
