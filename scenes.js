@@ -16,6 +16,9 @@
   spacing (with asDrawn): below 1 slides the figures closer together so the group can be bigger.
     0.85 = hands and arms just touch; 0.75 and lower starts merging bodies together.
 
+  bleed (0 to about 0.1) lets the outer ends of a wide group run off the left and right edges, like
+    the horses' legs run off the bottom; that makes the whole scene bigger.
+
   fullWidth: true lets a wide, short scene use the whole screen width instead of keeping clear of
   the timer's column. Only use it when the figures stay well below the timer.
 */
@@ -52,20 +55,20 @@ const SCENES = [
   ]},
   // Skier: rotated in icons.js so the skis lie level on the floor. Canoeist: floor at the bottom of
   // the canoe (they sit in it), so the paddle blade dips below the edge like into water.
-  { name: "Very Sporty", asDrawn: true, fullWidth: true, floor: 805, spacing: 0.95, figures: [
+  { name: "Very Sporty", asDrawn: true, fullWidth: true, floor: 805, spacing: 0.89, figures: [
       { icon: "skier", floor: 802 },
       { icon: "boxer", floor: 805 },
       { icon: "canoeist", floor: 797 },
       { icon: "archer", floor: 806 },
   ]},
-  { name: "Very Productive", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
+  { name: "Very Productive", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.77, figures: [
       { icon: "dogWalker", floor: 720 },
       { icon: "dishwasher", floor: 724 },
       { icon: "vacuumer", floor: 725 },
       { icon: "groceryCarrier", floor: 723 },
   ]},
   // The ghost's wavy hem is cut a little higher so it meets the floor across its width
-  { name: "Very Spooky", asDrawn: true, fullWidth: true, floor: 763, figures: [
+  { name: "Very Spooky", asDrawn: true, fullWidth: true, floor: 763, spacing: 0.89, figures: [
       { icon: "superhero", floor: 763 },
       { icon: "witch", floor: 763 },
       { icon: "ghost", floor: 758 },
@@ -74,7 +77,7 @@ const SCENES = [
   ]},
   // Like the cowboys: the floor runs across the widest part of the knights' feet in the stirrups
   // (y = 610; the toes reach 621), and the horses' legs go off screen
-  { name: "Very Chivalrous", asDrawn: true, fullWidth: true, floor: 610, figures: [
+  { name: "Very Chivalrous", asDrawn: true, fullWidth: true, floor: 610, spacing: 0.85, bleed: 0.08, figures: [
       { icon: "knightLeft" },
       { icon: "knightRight" },
   ]},

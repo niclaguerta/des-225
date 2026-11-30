@@ -151,7 +151,12 @@ function renderScene(scene) {
   void sceneTitle.offsetWidth; // restart the pop for each new scene
   sceneTitle.classList.add("pop");
   const svg = el("svg", { role: "img", "aria-label": scene.name, preserveAspectRatio: "xMidYMax meet" });
-  const { placed, x0, x1, h } = scene.asDrawn ? layoutAsDrawn(scene) : layoutPacked(scene);
+  const laid = scene.asDrawn ? layoutAsDrawn(scene) : layoutPacked(scene);
+  const { placed, h } = laid;
+  // scene.bleed lets the outer ends of the group run off the left and right edges (a fraction of
+  // its width on each side), the way the horses' legs run off the bottom. It makes wide scenes bigger.
+  const trim = (laid.x1 - laid.x0) * (scene.bleed ?? 0);
+  const x0 = laid.x0 + trim, x1 = laid.x1 - trim;
 
   // Centre the group and frame it tightly: top of the tallest figure to the floor (the screen's bottom edge)
   const shift = -(x0 + x1) / 2;
