@@ -24,16 +24,13 @@
 */
 
 const SCENES = [
+  // Ordered so the number of people changes from scene to scene (8, 1, 2, 3, 1, 4, 2, 3, 1, 4, 3)
   // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further
   { name: "Very Serious Designers", asDrawn: true, fullWidth: true, floor: 822, figures: [
       { icon: "designersGroup" },
   ]},
-  { name: "Very Serious Athletes", asDrawn: true, fullWidth: true, floor: 795, spacing: 0.8, figures: [
-      { icon: "barbellLift" },
-      { icon: "sideLunge" },
-      { icon: "vSit" },
-      { icon: "kneelingSideBend" },
-  ]},
+  // Solo scenes (Creative, Nurturing, Busy): one figure with its props, standing at full height
+  { name: "Very Creative", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
   // Floor across the widest part of the riders' feet (y = 597; the toe tips reach 612), so the feet
   // sit flat on the bottom edge. Like the old horse pose, the horses' legs go off screen.
   { name: "Very Yeehaw", asDrawn: true, fullWidth: true, floor: 597, spacing: 0.85, figures: [
@@ -47,23 +44,12 @@ const SCENES = [
       { icon: "handsUp" },
       { icon: "cupToast" },
   ]},
-  // Each figure's floor sits just above its rounded soles, so every foot meets the edge flat
-  { name: "Very Outdoorsy", asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
-      { icon: "golfer", floor: 812 },
-      { icon: "hiker", floor: 814 },
-      { icon: "angler", floor: 813 },
-  ]},
-  { name: "Very Productive", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
-      { icon: "dishwasher", floor: 724 },
-      { icon: "vacuumer", floor: 725 },
-      { icon: "groceryCarrier", floor: 723 },
-  ]},
-  // The ghost's wavy hem is cut a little higher so it meets the floor across its width
-  { name: "Very Spooky", asDrawn: true, fullWidth: true, floor: 763, figures: [
-      { icon: "witch", floor: 763 },
-      { icon: "ghost", floor: 758 },
-      { icon: "vampire", floor: 763 },
-      { icon: "zombie", floor: 761 },
+  { name: "Very Nurturing", asDrawn: true, floor: 679, figures: [{ icon: "plantWaterer" }] },
+  { name: "Very Serious Athletes", asDrawn: true, fullWidth: true, floor: 795, spacing: 0.8, figures: [
+      { icon: "barbellLift" },
+      { icon: "sideLunge" },
+      { icon: "vSit" },
+      { icon: "kneelingSideBend" },
   ]},
   // Like the cowboys: the floor runs across the widest part of the knights' feet in the stirrups
   // (y = 610; the toes reach 621), and the horses' legs go off screen
@@ -71,8 +57,23 @@ const SCENES = [
       { icon: "knightLeft" },
       { icon: "knightRight" },
   ]},
-  // Solo scenes: one figure (props included), standing at full height
-  { name: "Very Creative", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
-  { name: "Very Nurturing", asDrawn: true, floor: 679, figures: [{ icon: "plantWaterer" }] },
+  // Each figure's floor sits just above its rounded soles, so every foot meets the edge flat
+  { name: "Very Outdoorsy", asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
+      { icon: "golfer", floor: 812 },
+      { icon: "hiker", floor: 814 },
+      { icon: "angler", floor: 813 },
+  ]},
   { name: "Very Busy", asDrawn: true, floor: 679, figures: [{ icon: "deskWorker" }] },
+  // The ghost's wavy hem is cut a little higher so it meets the floor across its width
+  { name: "Very Spooky", asDrawn: true, fullWidth: true, floor: 763, figures: [
+      { icon: "witch", floor: 763 },
+      { icon: "ghost", floor: 758 },
+      { icon: "vampire", floor: 763 },
+      { icon: "zombie", floor: 761 },
+  ]},
+  { name: "Very Productive", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
+      { icon: "dishwasher", floor: 724 },
+      { icon: "vacuumer", floor: 725 },
+      { icon: "groceryCarrier", floor: 723 },
+  ]},
 ];
