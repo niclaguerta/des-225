@@ -26,7 +26,7 @@
 */
 
 const SCENES = [
-  // Ordered so the number of people changes from scene to scene (8, 1, 2, 3, 1, 4, 2, 3, 1, 4, 3)
+  // Ordered so the number of people changes from scene to scene (8, 1, 2, 3, 1, 4, 2, 3, 1, 3, 4, 3)
   // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further
   { name: "Very Serious Designers", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, figures: [
       { icon: "designersGroup" },
@@ -66,6 +66,13 @@ const SCENES = [
       { icon: "angler", floor: 813 },
   ]},
   { name: "Very Busy", sound: "typing", asDrawn: true, floor: 679, figures: [{ icon: "deskWorker" }] },
+  // Skier: rotated in icons.js so the skis lie level on the floor. The wheelchair's floor runs just
+  // above the round bottoms of the big wheel and the small front wheel, so both meet the edge.
+  { name: "Very Sporty", sound: "whistle", asDrawn: true, fullWidth: true, floor: 805, spacing: 0.89, figures: [
+      { icon: "skier", floor: 802 },
+      { icon: "boxer", floor: 805 },
+      { icon: "wheelchairBaller", floor: 812 },
+  ]},
   // The ghost's wavy hem is cut a little higher so it meets the floor across its width
   { name: "Very Spooky", sound: "wolf-howl", asDrawn: true, fullWidth: true, floor: 763, figures: [
       { icon: "witch", floor: 763 },
