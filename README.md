@@ -2,7 +2,7 @@
 
 Website for a playful DES 225 installation: visitors are encouraged to match the silhouettes on the wall.
 
-The page cycles through silhouette scenes (solo figures and small groups) for people to match. The silhouettes are Noun Project icons; see Credits.
+The page cycles through silhouette scenes for people to match.
 
 ## Controls
 
@@ -33,23 +33,19 @@ Every photo is saved in the browser on the laptop running the installation. To s
 
 ## Editing scenes
 
-Scenes live in `scenes.js`. Each scene is a name plus a list of 1–4 icons from `icons.js`:
+Scenes live in `scenes.js` and the figure shapes in `icons.js`. A scene is a name plus a list of figures:
 
 ```js
-{ name: "Weekend plans", figures: [{ icon: "hiking" }, { icon: "golf", flip: true }] }
+{ name: "The coolest MFA cohort", asDrawn: true, figures: [{ icon: "star" }, { icon: "sideBend" }, /* … */] }
 ```
 
-Every scene stands on the bottom edge of the screen, so set the screen so its bottom edge meets the floor. Figures in a group are packed as close as they fit; change `GAP` in `script.js` to space them out.
+`asDrawn: true` shows the figures exactly as they're arranged in the artwork. Without it, figures are packed side by side as close as they fit (change `GAP` in `script.js` to space them out). Every scene stands on the bottom edge of the screen, so set the screen so its bottom edge meets the floor.
 
-To add another Noun Project icon, copy the `d="…"` value of the SVG's `<path>` into `icons.js` under a new name (circles, ellipses and polygons need converting to path data first). Leave out the "Created by…" text, and add the artist to the credits below. After any change, bump the `?v=` number in `index.html` so browsers load the new files.
+To add new artwork, each figure becomes an entry in `icons.js` holding its SVG path data (circles, ellipses and polygons need converting to paths first). After any change, bump the `?v=` number in `index.html` so browsers load the new files.
 
 ## Credits
 
-Silhouette icons by Lewen Design from Noun Project: Skateboarding, Weightlifting, Basketball, Horse Riding, Golf, Hiking, Cycling, Rowing, Fencing, Wrestling, Tug of War, Billiards and Pull-up.
-
-Silhouette icons by Toni Olm from Noun Project: Angler, Drinking Bottle and Taking the Dog for a Walk.
-
-Silhouette icons by Gan Khoon Lay from Noun Project: Haunting and Man Shouting.
+Silhouettes from "the coolest mfa cohort" artwork.
 
 ## Run locally
 
@@ -91,7 +87,7 @@ Click the button in the bottom-right corner or press **F**. While fullscreen, th
 
 - `index.html` — page markup
 - `style.css` — styles
-- `icons.js` — Noun Project silhouette icons
+- `icons.js` — silhouette shapes
 - `scenes.js` — scenes
 - `script.js` — draws and packs silhouettes, scene switching, timer, webcam photo, fullscreen
 - `photos-db.js` — saves photos in the browser (shared with the gallery)

@@ -86,11 +86,9 @@ function profileOf(spans) {
   return { bands, x0, x1 };
 }
 
-function renderScene(scene) {
-  const svg = el("svg", { role: "img", "aria-label": scene.name, preserveAspectRatio: "xMidYMax meet" });
-
-  // Slide each figure right up against the ones already placed (GAP apart at the closest
-  // height), so arms and equipment at different heights can tuck past each other.
+// Slide each figure right up against the ones already placed (GAP apart at the closest
+// height), so arms and equipment at different heights can tuck past each other.
+function layoutPacked(scene) {
   const sky = new Map(); // band -> rightmost x so far
   const placed = scene.figures.map((fig) => {
     const icon = placeIcon(fig);
@@ -101,24 +99,48 @@ function renderScene(scene) {
     }
     if (x === -Infinity) x = Math.max(...sky.values()) - prof.x0 + GAP;
     for (const [b, [, hi]] of prof.bands) sky.set(b, Math.max(sky.get(b) ?? -Infinity, hi + x));
-    return { icon, prof, x };
+    return { d: icon.d, m: icon.m, x, x0: prof.x0 + x, x1: prof.x1 + x };
   });
+  return {
+    placed,
+    x0: Math.min(...placed.map((p) => p.x0)),
+    x1: Math.max(...placed.map((p) => p.x1)),
+    h: Math.max(...scene.figures.map((f) => f.h || ICON_H)),
+  };
+}
+
+// Keep the figures exactly where the artwork put them, all at one scale. scene.floor / scene.top
+// (in the artwork's own units) work like a figure's floor / top; by default the lowest foot is the floor.
+function layoutAsDrawn(scene) {
+  const icons = scene.figures.map((f) => iconData(f.icon));
+  const top = scene.top ?? Math.min(...icons.map((i) => i.box.y));
+  const floor = scene.floor ?? Math.max(...icons.map((i) => i.box.y + i.box.height));
+  const h = scene.h || ICON_H;
+  const s = h / (floor - top);
+  const m = [s, 0, 0, s, 0, -s * floor];
+  return {
+    placed: icons.map((i) => ({ d: i.d, m, x: 0 })),
+    x0: s * Math.min(...icons.map((i) => i.box.x)),
+    x1: s * Math.max(...icons.map((i) => i.box.x + i.box.width)),
+    h,
+  };
+}
+
+function renderScene(scene) {
+  const svg = el("svg", { role: "img", "aria-label": scene.name, preserveAspectRatio: "xMidYMax meet" });
+  const { placed, x0, x1, h } = scene.asDrawn ? layoutAsDrawn(scene) : layoutPacked(scene);
 
   // Centre the group and frame it tightly: top of the tallest figure to the floor (the screen's bottom edge)
-  const x0 = Math.min(...placed.map((p) => p.prof.x0 + p.x));
-  const x1 = Math.max(...placed.map((p) => p.prof.x1 + p.x));
-  const y0 = -Math.max(...scene.figures.map((f) => f.h || ICON_H));
   const shift = -(x0 + x1) / 2;
-
   const boil = el("g", { filter: "url(#boil-fig)" }, svg); // hand-drawn wobble (see index.html)
-  placed.forEach(({ icon, x }, i) => {
+  placed.forEach(({ d, m, x }, i) => {
     // Outer group positions the figure; inner group animates (a CSS transform would override the position)
     const pos = el("g", { transform: `translate(${x + shift} 0)` }, boil);
     const g = el("g", { class: "figure", style: `--i:${i}` }, pos);
-    el("path", { d: icon.d, transform: `matrix(${icon.m.join(" ")})` }, g);
+    el("path", { d, transform: `matrix(${m.join(" ")})` }, g);
   });
 
-  const w = x1 - x0, h = -y0;
+  const w = x1 - x0;
   svg.setAttribute("viewBox", `${-w / 2} ${-h} ${w} ${h}`);
   stage.replaceChildren(svg);
 }
