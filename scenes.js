@@ -10,7 +10,8 @@
   By default, figures in a group are packed side by side, as close as they fit.
 
   asDrawn: true keeps the figures exactly where the artwork placed them (spacing, heights and all),
-  scaled together. Then floor / top go on the scene itself, in the artwork's units.
+  scaled together. Then floor / top go on the scene itself, in the artwork's units. A figure can
+  also have its own floor; it's moved up or down so that line lands on the scene's floor.
 
   spacing (with asDrawn): below 1 slides the figures closer together so the group can be bigger.
     0.85 = hands and arms just touch; 0.75 and lower starts merging bodies together.
@@ -42,5 +43,18 @@ const SCENES = [
       { icon: "pointDancer" },
       { icon: "handsUp" },
       { icon: "cupToast" },
+  ]},
+  // Each figure's floor sits just above its rounded soles, so every foot meets the edge flat
+  { name: "Very Outdoorsy", asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
+      { icon: "golfer", floor: 812 },
+      { icon: "hiker", floor: 814 },
+      { icon: "angler", floor: 813 },
+  ]},
+  // Skier: rotated in icons.js so the skis lie level on the floor. Canoeist: floor at the bottom of
+  // the canoe (they sit in it), so the paddle blade dips below the edge like into water.
+  { name: "Very Sporty", asDrawn: true, fullWidth: true, floor: 805, spacing: 0.85, figures: [
+      { icon: "skier", floor: 802 },
+      { icon: "boxer", floor: 805 },
+      { icon: "canoeist", floor: 797 },
   ]},
 ];

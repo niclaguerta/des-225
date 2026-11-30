@@ -117,15 +117,18 @@ function layoutPacked(scene) {
 // scene.spacing below 1 slides the figures closer together (they may overlap), so the group fits bigger.
 function layoutAsDrawn(scene) {
   const icons = scene.figures.map((f) => iconData(f.icon));
-  const top = scene.top ?? Math.min(...icons.map((i) => i.box.y));
   const floor = scene.floor ?? Math.max(...icons.map((i) => i.box.y + i.box.height));
+  // A figure can have its own floor (fig.floor, in the artwork's units); it's shifted up or down
+  // so that line lands on the scene's floor. Handy when figures in one artwork stand at different heights.
+  const dys = scene.figures.map((f) => (f.floor != null ? floor - f.floor : 0));
+  const top = scene.top ?? Math.min(...icons.map((i, n) => i.box.y + dys[n]));
   const h = scene.h || ICON_H;
   const s = h / (floor - top);
-  const m = [s, 0, 0, s, 0, -s * floor];
   const k = scene.spacing ?? 1;
   const mid = (Math.min(...icons.map((i) => i.box.x)) + Math.max(...icons.map((i) => i.box.x + i.box.width))) / 2;
-  const placed = icons.map((i) => {
+  const placed = icons.map((i, n) => {
     const dx = (i.box.x + i.box.width / 2 - mid) * (k - 1); // move each figure's centre toward the middle
+    const m = [s, 0, 0, s, 0, s * (dys[n] - floor)];
     return { d: i.d, rule: i.rule, m, x: s * dx, x0: s * (i.box.x + dx), x1: s * (i.box.x + i.box.width + dx) };
   });
   return {
