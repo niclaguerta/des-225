@@ -20,7 +20,7 @@
 */
 
 const SCENES = [
-  { name: "The coolest MFA cohort", asDrawn: true, fullWidth: true, floor: 718, spacing: 0.85, figures: [
+  { name: "The coolest MFA cohort", asDrawn: true, fullWidth: true, floor: 718, spacing: 0.72, figures: [
       { icon: "star" },
       { icon: "sideBend" },
       { icon: "flex" },
