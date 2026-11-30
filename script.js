@@ -142,6 +142,7 @@ function renderScene(scene) {
 
   const w = x1 - x0;
   svg.setAttribute("viewBox", `${-w / 2} ${-h} ${w} ${h}`);
+  stage.classList.toggle("full-width", !!scene.fullWidth);
   stage.replaceChildren(svg);
 }
 

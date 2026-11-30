@@ -11,10 +11,13 @@
 
   asDrawn: true keeps the figures exactly where the artwork placed them (spacing, heights and all),
   scaled together. Then floor / top go on the scene itself, in the artwork's units.
+
+  fullWidth: true lets a wide, short scene use the whole screen width instead of keeping clear of
+  the timer's column. Only use it when the figures stay well below the timer.
 */
 
 const SCENES = [
-  { name: "The coolest MFA cohort", asDrawn: true, floor: 718, figures: [
+  { name: "The coolest MFA cohort", asDrawn: true, fullWidth: true, floor: 718, figures: [
       { icon: "star" },
       { icon: "sideBend" },
       { icon: "flex" },

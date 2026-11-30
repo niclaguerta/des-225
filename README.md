@@ -9,7 +9,7 @@ The page cycles through silhouette scenes for people to match.
 | Key | Action |
 | --- | --- |
 | → / ← | Next / previous scene (swipe on touch screens) |
-| Space, or the ⏸ button (bottom right) | Pause / resume the timer and turn the camera off / on |
+| Space, or the ⏸ button (top right) | Pause / resume the timer and turn the camera off / on |
 | F | Fullscreen (Esc to exit) |
 
 Each scene lasts 20 seconds. Change `SCENE_SECONDS` at the top of `script.js` to adjust.
@@ -81,7 +81,7 @@ A reload exits fullscreen started with the button or **F**, so in that mode the 
 
 ## Fullscreen
 
-Click the button in the bottom-right corner or press **F**. While fullscreen, the button and cursor hide after a few seconds of no movement.
+Click the button in the top-right corner or press **F**. While fullscreen, the button and cursor hide after a few seconds of no movement.
 
 ## Files
 

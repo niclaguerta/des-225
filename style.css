@@ -41,6 +41,8 @@ body {
      Side padding = the timer's width + its 20px inset + a small gap, so wide scenes stay clear of it. */
   padding: 3vh clamp(16px, calc(11vw + 32px), 192px) 0;
 }
+/* Scenes marked fullWidth (wide, short lineups) use the whole width: they're too short to reach the timer */
+.stage.full-width { padding-left: 16px; padding-right: 16px; }
 
 .stage svg {
   width: 100%;
@@ -100,10 +102,10 @@ body {
 
 
 /* ---------- Webcam photo ---------- */
-/* Live preview, top-right. Hidden (but still running) until the countdown starts. */
+/* Live preview, top-right just below the buttons. Hidden (but still running) until the countdown starts. */
 .viewfinder {
   position: fixed;
-  top: 20px;
+  top: 96px;
   right: 20px;
   z-index: 2;
   width: clamp(160px, 26vw, 420px);
@@ -209,11 +211,11 @@ body {
   from { transform: translate(-50%, -50%) rotate(-8deg) scale(0.6); opacity: 0; }
 }
 
-/* ---------- Fullscreen toggle ---------- */
+/* ---------- Fullscreen toggle (top-right, away from the figures' feet along the bottom) ---------- */
 .fs-btn {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  top: 20px;
   z-index: 1;
   width: 56px;
   height: 56px;
