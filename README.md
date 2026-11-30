@@ -11,8 +11,15 @@ The page cycles through silhouette scenes for people to match.
 | → / ← | Next / previous scene (swipe on touch screens) |
 | Space, or the ⏸ button (top right) | Pause / resume the timer and turn the camera off / on |
 | F | Fullscreen (Esc to exit) |
+| M | Mute / unmute the scene sounds |
 
 Each scene lasts 20 seconds. Change `SCENE_SECONDS` at the top of `script.js` to adjust.
+
+## Sounds
+
+Each scene plays a short sound once when it starts (the `sound` in `scenes.js`, a file in `assets/sounds/`). Press **M** to mute or unmute. To make one sound louder or quieter, add `volume` to its scene (for example `volume: 0.5`); `SOUND_VOLUME` at the top of the sound section in `script.js` sets the overall level.
+
+Browsers don't play sound until someone has clicked or pressed a key on the page. At the exhibit, click anywhere or press a key once after opening the installation (and again after an auto-update reload if the sound doesn't come back). To skip this entirely, start Chrome with the `--autoplay-policy=no-user-gesture-required` option.
 
 ## Webcam photo
 
@@ -46,6 +53,8 @@ To add new artwork, each figure becomes an entry in `icons.js` holding its SVG p
 ## Credits
 
 Silhouettes from the "very serious designers", "very serious athletes", "very yeehaw", "very responsible adults", "very outdoorsy", "very productive", "very spooky", "very chivalrous", "very creative", "very nurturing" and "very busy" artworks.
+
+Sound effects by Dragon Studio (keyboard typing, wolf howl), flutie8211 (vacuum), freesound_community (paint strokes, yay), lazychillzone (yeehaw), loswin23 (bird chirp), phatphrogstudio (attack grunt), ptl_joe (80s scream) and Universfield (exertion grunts, pouring water).
 
 ## Run locally
 
@@ -94,3 +103,4 @@ Click the button in the top-right corner or press **F**. While fullscreen, the b
 - `gallery.html` — view, share, email, download and delete saved photos
 - `email/Code.gs` — Google Apps Script that sends photo emails (see Email a photo)
 - `assets/background.webp` — background artwork
+- `assets/sounds/` — scene sounds

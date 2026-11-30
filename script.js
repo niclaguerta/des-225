@@ -174,6 +174,39 @@ function renderScene(scene) {
   stage.replaceChildren(svg);
 }
 
+/* ---------- Scene sounds ---------- */
+// Each scene's sound (scenes.js "sound") plays once when the scene starts. M mutes and unmutes.
+// Browsers block sound until someone clicks or presses a key on the page, so if the first sound is
+// blocked it plays as soon as that happens.
+const SOUND_VOLUME = 0.8; // 0 to 1, for every sound; a scene's own "volume" scales its sound on top
+let muted = false;
+let currentSound = null;
+let soundBlocked = false;
+const soundCache = {};
+
+function sceneSound(scene) {
+  if (!scene.sound) return null;
+  return (soundCache[scene.sound] ??= Object.assign(new Audio(`assets/sounds/${scene.sound}.mp3`), { preload: "auto" }));
+}
+function stopSound() {
+  if (currentSound) currentSound.pause();
+  currentSound = null;
+}
+function playSceneSound(scene) {
+  stopSound();
+  const audio = sceneSound(scene);
+  if (!audio || muted || paused) return;
+  audio.volume = Math.min(1, SOUND_VOLUME * (scene.volume ?? 1));
+  audio.currentTime = 0;
+  currentSound = audio;
+  audio.play().then(() => { soundBlocked = false; }).catch(() => { soundBlocked = true; });
+}
+// The first click or key press unlocks sound: play the current scene's sound then
+["pointerdown", "keydown"].forEach((type) => document.addEventListener(type, () => {
+  if (soundBlocked) { soundBlocked = false; playSceneSound(SCENES[current]); }
+}, true));
+SCENES.forEach(sceneSound); // load every sound up front so each starts right away
+
 /* ---------- Scene switching + timer ---------- */
 let current = 0;
 let remaining = SCENE_SECONDS * 1000;
@@ -194,6 +227,7 @@ function goTo(i) {
   photoUntil = 0;
   photoEl.hidden = true;
   renderScene(SCENES[current]);
+  playSceneSound(SCENES[current]);
   updateTimer();
 }
 
@@ -278,6 +312,9 @@ function togglePause() {
   paused = !paused;
   if (paused) cameraOff();
   else cameraOn();
+  // Pausing pauses the scene's sound too; resuming picks it up if it hadn't finished
+  if (paused) currentSound?.pause();
+  else if (currentSound && !currentSound.ended && !muted) currentSound.play().catch(() => {});
   document.body.classList.toggle("is-paused", paused);
   pauseBtn.setAttribute("aria-pressed", paused);
   pauseBtn.setAttribute("aria-label", paused ? "Resume timer and camera" : "Pause timer and camera");
@@ -326,6 +363,10 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     togglePause();
   } else if (e.key === "f" || e.key === "F") toggleFullscreen();
+  else if (e.key === "m" || e.key === "M") {
+    muted = !muted;
+    if (muted) stopSound();
+  }
 });
 
 // Swipe left/right on touch screens

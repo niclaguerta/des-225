@@ -9,6 +9,8 @@
     top:   the same for the top edge: anything above it goes off screen.
   By default, figures in a group are packed side by side, as close as they fit.
 
+  sound: a file name in assets/sounds (without .mp3), played once when the scene starts.
+
   asDrawn: true keeps the figures exactly where the artwork placed them (spacing, heights and all),
   scaled together. Then floor / top go on the scene itself, in the artwork's units. A figure can
   also have its own floor; it's moved up or down so that line lands on the scene's floor.
@@ -26,26 +28,26 @@
 const SCENES = [
   // Ordered so the number of people changes from scene to scene (8, 1, 2, 3, 1, 4, 2, 3, 1, 4, 3)
   // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further
-  { name: "Very Serious Designers", asDrawn: true, fullWidth: true, floor: 822, figures: [
+  { name: "Very Serious Designers", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, figures: [
       { icon: "designersGroup" },
   ]},
   // Solo scenes (Creative, Nurturing, Busy): one figure with its props, standing at full height
-  { name: "Very Creative", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
+  { name: "Very Creative", sound: "paint-strokes", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
   // Floor across the widest part of the riders' feet (y = 597; the toe tips reach 612), so the feet
   // sit flat on the bottom edge. Like the old horse pose, the horses' legs go off screen.
-  { name: "Very Yeehaw", asDrawn: true, fullWidth: true, floor: 597, spacing: 0.85, figures: [
+  { name: "Very Yeehaw", sound: "yeehaw", asDrawn: true, fullWidth: true, floor: 597, spacing: 0.85, figures: [
       { icon: "hatWaveRider" },
       { icon: "lassoRider" },
   ]},
   // Floor a few units above the soles' rounded bottoms (837), so every foot meets the edge flat
   // A trio: the pointing dancer was taken out, and the drinker slides over (dx) to close the gap
-  { name: "Very Responsible Adults", asDrawn: true, fullWidth: true, floor: 833, spacing: 0.9, figures: [
+  { name: "Very Responsible Adults", sound: "80s-scream", asDrawn: true, fullWidth: true, floor: 833, spacing: 0.9, figures: [
       { icon: "bottleDrinker", dx: 350 },
       { icon: "handsUp" },
       { icon: "cupToast" },
   ]},
-  { name: "Very Nurturing", asDrawn: true, floor: 679, figures: [{ icon: "plantWaterer" }] },
-  { name: "Very Serious Athletes", asDrawn: true, fullWidth: true, floor: 795, spacing: 0.8, figures: [
+  { name: "Very Nurturing", sound: "pouring-water", asDrawn: true, floor: 679, figures: [{ icon: "plantWaterer" }] },
+  { name: "Very Serious Athletes", sound: "exertion-grunts", asDrawn: true, fullWidth: true, floor: 795, spacing: 0.8, figures: [
       { icon: "barbellLift" },
       { icon: "sideLunge" },
       { icon: "vSit" },
@@ -53,25 +55,25 @@ const SCENES = [
   ]},
   // Like the cowboys: the floor runs across the widest part of the knights' feet in the stirrups
   // (y = 610; the toes reach 621), and the horses' legs go off screen
-  { name: "Very Chivalrous", asDrawn: true, fullWidth: true, floor: 610, spacing: 0.85, bleed: 0.08, figures: [
+  { name: "Very Chivalrous", sound: "attack-grunt", asDrawn: true, fullWidth: true, floor: 610, spacing: 0.85, bleed: 0.08, figures: [
       { icon: "knightLeft" },
       { icon: "knightRight" },
   ]},
   // Each figure's floor sits just above its rounded soles, so every foot meets the edge flat
-  { name: "Very Outdoorsy", asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
+  { name: "Very Outdoorsy", sound: "bird-chirp", asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
       { icon: "golfer", floor: 812 },
       { icon: "hiker", floor: 814 },
       { icon: "angler", floor: 813 },
   ]},
-  { name: "Very Busy", asDrawn: true, floor: 679, figures: [{ icon: "deskWorker" }] },
+  { name: "Very Busy", sound: "typing", asDrawn: true, floor: 679, figures: [{ icon: "deskWorker" }] },
   // The ghost's wavy hem is cut a little higher so it meets the floor across its width
-  { name: "Very Spooky", asDrawn: true, fullWidth: true, floor: 763, figures: [
+  { name: "Very Spooky", sound: "wolf-howl", asDrawn: true, fullWidth: true, floor: 763, figures: [
       { icon: "witch", floor: 763 },
       { icon: "ghost", floor: 758 },
       { icon: "vampire", floor: 763 },
       { icon: "zombie", floor: 761 },
   ]},
-  { name: "Very Productive", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
+  { name: "Very Productive", sound: "vacuum", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
       { icon: "dishwasher", floor: 724 },
       { icon: "vacuumer", floor: 725 },
       { icon: "groceryCarrier", floor: 723 },
