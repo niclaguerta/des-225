@@ -45,7 +45,7 @@ To add new artwork, each figure becomes an entry in `icons.js` holding its SVG p
 
 ## Credits
 
-Silhouettes from the "very serious designers", "very serious athletes", "very yeehaw", "very responsible adults", "very outdoorsy", "very sporty", "very productive", "very spooky", "very chivalrous", "very creative", "very nurturing" and "very busy" artworks.
+Silhouettes from the "very serious designers", "very serious athletes", "very yeehaw", "very responsible adults", "very outdoorsy", "very productive", "very spooky", "very chivalrous", "very creative", "very nurturing" and "very busy" artworks.
 
 ## Run locally
 
