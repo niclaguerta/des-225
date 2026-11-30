@@ -2,6 +2,7 @@
   --ink: #2a1033;
   --cream: #fff8e7;
   --green: #1fb36b;
+  --pink: #ff5a8a;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -259,7 +260,7 @@ body {
 /* Pause button sits just left of the fullscreen button */
 .pause-btn { right: 92px; }
 .pause-btn .icon-play { display: none; fill: var(--ink); stroke-width: 2; }
-.is-paused .pause-btn { background: var(--green); }
+.is-paused .pause-btn { background: var(--pink); }
 .is-paused .pause-btn .icon-pause { display: none; }
 .is-paused .pause-btn .icon-play { display: block; }
 /* Keep the button visible while paused, even when fullscreen hides the controls */
@@ -267,7 +268,7 @@ body {
 /* Mute button sits just left of the pause button */
 .mute-btn { right: 164px; }
 .mute-btn .icon-muted { display: none; }
-.is-muted .mute-btn { background: var(--green); }
+.is-muted .mute-btn { background: var(--pink); }
 .is-muted .mute-btn .icon-sound { display: none; }
 .is-muted .mute-btn .icon-muted { display: block; }
 .is-fullscreen.idle.is-muted .mute-btn { opacity: 1; pointer-events: auto; }
