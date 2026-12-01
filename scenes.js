@@ -32,31 +32,31 @@ const SCENES = [
   // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further.
   // bleed lets the two outer designers run partly off the sides so the group can be bigger.
   // Very Serious Designers
-  { name: "Organizational Alignment", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, bleed: 0.08, figures: [
+  { name: "Distinguished Design Professionals", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, bleed: 0.08, figures: [
       { icon: "designersGroup" },
   ]},
   // Solo scenes (Creative, Nurturing, Busy): one figure with its props, standing at full height
   // Very Creative
-  { name: "Applied Creative Practice", sound: "paint-strokes", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
+  { name: "Creative Problem-Solving", sound: "paint-strokes", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
   // Floor across the widest part of the riders' feet (y = 597; the toe tips reach 612), so the feet
   // sit flat on the bottom edge. Like the old horse pose, the horses' legs go off screen.
   // Very Yeehaw
-  { name: "Transportation Management", sound: "yeehaw", asDrawn: true, fullWidth: true, floor: 597, spacing: 0.7, bleed: 0.06, figures: [
+  { name: "Taking the Reins", sound: "yeehaw", asDrawn: true, fullWidth: true, floor: 597, spacing: 0.7, bleed: 0.06, figures: [
       { icon: "hatWaveRider" },
       { icon: "lassoRider" },
   ]},
   // Floor a few units above the soles' rounded bottoms (837), so every foot meets the edge flat
   // A trio: the pointing dancer was taken out, and the drinker slides over (dx) to close the gap
   // Very Responsible Adults
-  { name: "Professional Conduct", sound: "dubstep", asDrawn: true, fullWidth: true, floor: 833, spacing: 0.9, figures: [
+  { name: "Relationship Building and Networking", sound: "dubstep", asDrawn: true, fullWidth: true, floor: 833, spacing: 0.9, figures: [
       { icon: "bottleDrinker", dx: 350 },
       { icon: "handsUp" },
       { icon: "cupToast" },
   ]},
   // Very Nurturing
-  { name: "Growth and Development", sound: "pouring-water", asDrawn: true, floor: 679, figures: [{ icon: "plantWaterer" }] },
+  { name: "Fostering Growth and Development", sound: "pouring-water", asDrawn: true, floor: 679, figures: [{ icon: "plantWaterer" }] },
   // Very Serious Athletes
-  { name: "Physical Conditioning", sound: "exertion-grunts", asDrawn: true, fullWidth: true, floor: 795, spacing: 0.8, figures: [
+  { name: "Goal-Oriented Performance", sound: "exertion-grunts", asDrawn: true, fullWidth: true, floor: 795, spacing: 0.8, figures: [
       { icon: "barbellLift" },
       { icon: "sideLunge" },
       { icon: "vSit" },
@@ -65,37 +65,37 @@ const SCENES = [
   // Like the cowboys: the floor runs across the widest part of the knights' feet in the stirrups
   // (y = 610; the toes reach 621), and the horses' legs go off screen
   // Very Chivalrous
-  { name: "Conflict Resolution", sound: ["attack-grunt", { name: "sword-slice", at: 0.55, from: 0.2 }], asDrawn: true, fullWidth: true, floor: 610, spacing: 0.8, bleed: 0.15, figures: [
+  { name: "Interpersonal Conflict Resolution", sound: ["attack-grunt", { name: "sword-slice", at: 0.55, from: 0.2 }], asDrawn: true, fullWidth: true, floor: 610, spacing: 0.8, bleed: 0.15, figures: [
       { icon: "knightLeft" },
       { icon: "knightRight" },
   ]},
   // Each figure's floor sits just above its rounded soles, so every foot meets the edge flat
   // Very Outdoorsy
-  { name: "Environmental Engagement", sound: ["bird-chirp", "water-splash"], asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
+  { name: "Adaptability in Dynamic Environments", sound: ["bird-chirp", "water-splash"], asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
       { icon: "golfer", floor: 812 },
       { icon: "hiker", floor: 814 },
       { icon: "angler", floor: 813 },
   ]},
   // Very Busy
-  { name: "Operational Efficiency", sound: "typing", asDrawn: true, floor: 679, figures: [{ icon: "deskWorker" }] },
+  { name: "Administrative Proficiency", sound: "typing", asDrawn: true, floor: 679, figures: [{ icon: "deskWorker" }] },
   // Skier: rotated in icons.js so the skis lie level on the floor. The wheelchair's floor runs just
   // above the round bottoms of the big wheel and the small front wheel, so both meet the edge.
   // Very Sporty
-  { name: "Strategic Execution", sound: "whistle", asDrawn: true, fullWidth: true, floor: 805, spacing: 0.89, figures: [
+  { name: "Commitment to Excellence", sound: "whistle", asDrawn: true, fullWidth: true, floor: 805, spacing: 0.89, figures: [
       { icon: "skier", floor: 802 },
       { icon: "boxer", floor: 805 },
       { icon: "wheelchairBaller", floor: 812 },
   ]},
   // The ghost's wavy hem is cut a little higher so it meets the floor across its width
   // Very Spooky
-  { name: "Crisis Management", sound: "wolf-howl", volume: 0.75, asDrawn: true, fullWidth: true, floor: 763, figures: [
+  { name: "Risk Assessment and Mitigation", sound: "wolf-howl", volume: 0.75, asDrawn: true, fullWidth: true, floor: 763, figures: [
       { icon: "witch", floor: 763 },
       { icon: "ghost", floor: 758 },
       { icon: "vampire", floor: 763 },
       { icon: "zombie", floor: 761 },
   ]},
   // Very Productive
-  { name: "Domestic Operations Management", sound: "vacuum", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
+  { name: "Resource and Time Management", sound: "vacuum", asDrawn: true, fullWidth: true, floor: 724, spacing: 0.95, figures: [
       { icon: "dishwasher", floor: 724 },
       { icon: "vacuumer", floor: 725 },
       { icon: "groceryCarrier", floor: 723 },

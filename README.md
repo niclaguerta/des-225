@@ -43,7 +43,7 @@ Every photo is saved in the browser on the laptop running the installation. To s
 Scenes live in `scenes.js` and the figure shapes in `icons.js`. A scene is a name (shown as the title at the top of the screen) plus a list of figures:
 
 ```js
-{ name: "Physical Conditioning", asDrawn: true, figures: [{ icon: "barbellLift" }, { icon: "sideLunge" }, /* … */] }
+{ name: "Goal-Oriented Performance", asDrawn: true, figures: [{ icon: "barbellLift" }, { icon: "sideLunge" }, /* … */] }
 ```
 
 `asDrawn: true` shows the figures exactly as they're arranged in the artwork. Without it, figures are packed side by side as close as they fit (change `GAP` in `script.js` to space them out). Every scene stands on the bottom edge of the screen, so set the screen so its bottom edge meets the floor.
