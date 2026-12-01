@@ -193,7 +193,7 @@ body {
   text-shadow: 8px 8px 0 var(--ink);
 }
 .countdown[hidden] { display: none; }
-/* Tells people what to do during the photo countdown (stays put while the numbers pop) */
+/* Tells people what to do during the photo countdown ("say cheese!"; stays put while the numbers pop) */
 .countdown-label {
   padding: 0.25em 0.9em;
   background: var(--cream);
@@ -316,4 +316,80 @@ body {
   .scene-title.pop, .figure, .countdown-num.tick, .photo, .cam-badge, .countdown-label, .cam-rec, .vf-rec { animation: none; }
   .viewfinder { transition: none; }
   .bg { filter: none; }
+}
+
+
+/* ---------- Title page ---------- */
+/* Sits over the background art until Start is pressed. The mute and fullscreen buttons stay on top. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4.5vh, 48px);
+  padding: 0 16px;
+  text-align: center;
+}
+.intro[hidden] { display: none; }
+.nowrap { white-space: nowrap; }
+.on-intro .bottom, .on-intro .scene-title, .on-intro .stage, .on-intro .pause-btn { visibility: hidden; }
+
+.intro-title {
+  font-family: "Bagel Fat One", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 10.5vw, 10rem);
+  line-height: 0.95;
+  color: var(--cream);
+  -webkit-text-stroke: 8px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 10px 10px 0 var(--ink);
+  animation: title-in 0.6s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.intro-sub {
+  padding: 0.6em 1.1em;       /* two lines, broken after "adults" in index.html */
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 6px 6px 0 var(--ink);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.4vw, 2.1rem);
+  line-height: 1.3;
+  animation: title-in 0.6s 0.12s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+/* How to play: one short line in a dark pill, between the invitation and Start */
+.intro-how {
+  margin-top: calc(-1 * clamp(4px, 1.5vh, 20px)); /* sits a little closer to the card above */
+  padding: 0.3em 0.9em;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.9vw, 1.7rem);
+  animation: title-in 0.6s 0.18s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.start-btn {
+  padding: 0.3em 1.5em 0.4em;
+  background: var(--pink);
+  color: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 8px 8px 0 var(--ink);
+  font-family: "Bagel Fat One", "Rubik", sans-serif;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1;
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+  animation: title-in 0.6s 0.24s cubic-bezier(.34, 1.56, .64, 1) both, start-pulse 1.6s 1s ease-in-out infinite;
+}
+.start-btn:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 var(--ink); }
+.start-btn:active { transform: translate(6px, 6px); box-shadow: 2px 2px 0 var(--ink); }
+.start-btn:focus-visible { outline: 4px solid var(--cream); outline-offset: 6px; }
+@keyframes start-pulse { 50% { scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-title, .intro-sub, .intro-how, .start-btn { animation: none; }
 }

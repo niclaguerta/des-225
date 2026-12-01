@@ -6,6 +6,8 @@ The page cycles through silhouette scenes for people to match.
 
 ## Controls
 
+The page opens on a title page ("ACT YOUR AGE!") with a one-line how-to. Click **Start**, or press Enter or Space, to begin the first scene; the camera turns on then. After an auto-update reload the title page is skipped, so the installation carries on where it was. To show the title page again, reload the page.
+
 | Key | Action |
 | --- | --- |
 | → / ← | Next / previous scene (swipe on touch screens) |
@@ -23,7 +25,7 @@ Browsers don't play sound until someone has clicked or pressed a key on the page
 
 ## Webcam photo
 
-The last 5 seconds of each scene count down on screen with a camera badge and a "match the pose!" label, and a live, mirrored camera preview appears in the top-right corner so people can line up. Then the timer (with "until the next pose" curved under it), countdown, preview and buttons disappear, and a moment later (`SNAP_DELAY`) the webcam takes the photo, so none of them are on the wall in it. The photo is saved as the camera sees it, not mirrored. The photo shows for 6 seconds, then the next scene starts. Change `COUNTDOWN` and `PHOTO_SECONDS` at the top of `script.js` to adjust.
+The last 5 seconds of each scene count down on screen with a camera badge and a "say cheese!" label, and a live, mirrored camera preview appears in the top-right corner so people can line up. Then the timer (with "until the next pose" curved under it), countdown, preview and buttons disappear, and a moment later (`SNAP_DELAY`) the webcam takes the photo, so none of them are on the wall in it. The photo is saved as the camera sees it, not mirrored. The photo shows for 6 seconds, then the next scene starts. Change `COUNTDOWN` and `PHOTO_SECONDS` at the top of `script.js` to adjust.
 
 It uses the browser's built-in camera API, so no extra library is needed. It picks a plugged-in USB webcam first, then the laptop's own camera, and skips an iPhone (Continuity Camera) or virtual cameras unless nothing else is connected. To use the laptop camera instead, unplug the webcam and reload. The browser asks for camera permission the first time; click Allow. The camera only works on `https://` pages or `localhost`, which includes the GitHub Pages site. If permission is refused or there is no camera, scenes advance without photos. While paused, the timer stops, no photos are taken, and the camera is fully turned off (the Mac's green camera light goes out). Resuming turns it back on.
 

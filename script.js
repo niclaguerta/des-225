@@ -311,6 +311,7 @@ function updateTimer() {
 function tick(now) {
   const dt = now - last;
   last = now;
+  if (!started) { requestAnimationFrame(tick); return; } // waiting on the title page
   if (paused) {
     if (photoUntil) photoUntil += dt; // hold the photo on screen while paused
     if (snapAt) snapAt += dt;
@@ -387,8 +388,6 @@ function cameraOff() {
   cam.srcObject?.getTracks().forEach((t) => t.stop());
   cam.srcObject = null;
 }
-
-cameraOn();
 
 /* ---------- Mute (button or M): turns every sound off and on ---------- */
 const muteBtn = document.getElementById("muteBtn");
@@ -480,6 +479,12 @@ function takePhoto() {
 
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!started) { // title page: Enter or Space starts; F and M still work
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); }
+    else if (e.key === "f" || e.key === "F") toggleFullscreen();
+    else if (e.key === "m" || e.key === "M") toggleMute();
+    return;
+  }
   if (e.key === "ArrowRight") goTo(current + 1);
   else if (e.key === "ArrowLeft") goTo(current - 1);
   else if (e.key === " ") {
@@ -493,7 +498,7 @@ document.addEventListener("keydown", (e) => {
 let touchX = null;
 document.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
 document.addEventListener("touchend", (e) => {
-  if (touchX === null) return;
+  if (touchX === null || !started) return;
   const dx = e.changedTouches[0].clientX - touchX;
   if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
   touchX = null;
@@ -565,7 +570,23 @@ async function checkForUpdate() {
 setInterval(checkForUpdate, UPDATE_CHECK_SECONDS * 1000);
 
 /* ---------- Start ---------- */
-goTo(Number(new URLSearchParams(location.search).get("scene")) || 0); // ?scene= after an auto-update
+// The title page shows first. Start (or Enter / Space) turns the camera on and begins the first scene;
+// that click also lets the browser play sound right away. After an auto-update reload (?scene=),
+// the title page is skipped so the installation carries on where it was.
+const introEl = document.getElementById("intro");
+const startBtn = document.getElementById("startBtn");
+let started = false;
+function start(scene = 0) {
+  if (started) return;
+  started = true;
+  introEl.hidden = true;
+  document.body.classList.remove("on-intro");
+  cameraOn();
+  goTo(scene);
+}
+startBtn.addEventListener("click", () => start());
+const resumeScene = new URLSearchParams(location.search).get("scene");
+if (resumeScene !== null) start(Number(resumeScene) || 0);
 requestAnimationFrame(tick);
 // Measure the remaining icons now, a few at a time, so the first visit to each scene is instant
 const toMeasure = Object.keys(ICONS);
