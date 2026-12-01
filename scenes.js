@@ -29,15 +29,16 @@
 
 const SCENES = [
   // Ordered so the number of people changes from scene to scene (8, 1, 2, 3, 1, 4, 2, 3, 1, 3, 4, 3)
-  // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further
-  { name: "Very Serious Designers", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, figures: [
+  // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further.
+  // bleed lets the two outer designers run partly off the sides so the group can be bigger.
+  { name: "Very Serious Designers", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, bleed: 0.08, figures: [
       { icon: "designersGroup" },
   ]},
   // Solo scenes (Creative, Nurturing, Busy): one figure with its props, standing at full height
   { name: "Very Creative", sound: "paint-strokes", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
   // Floor across the widest part of the riders' feet (y = 597; the toe tips reach 612), so the feet
   // sit flat on the bottom edge. Like the old horse pose, the horses' legs go off screen.
-  { name: "Very Yeehaw", sound: "yeehaw", asDrawn: true, fullWidth: true, floor: 597, spacing: 0.85, figures: [
+  { name: "Very Yeehaw", sound: "yeehaw", asDrawn: true, fullWidth: true, floor: 597, spacing: 0.7, bleed: 0.06, figures: [
       { icon: "hatWaveRider" },
       { icon: "lassoRider" },
   ]},
@@ -57,7 +58,7 @@ const SCENES = [
   ]},
   // Like the cowboys: the floor runs across the widest part of the knights' feet in the stirrups
   // (y = 610; the toes reach 621), and the horses' legs go off screen
-  { name: "Very Chivalrous", sound: ["attack-grunt", { name: "sword-slice", at: 0.55, from: 0.2 }], asDrawn: true, fullWidth: true, floor: 610, spacing: 0.85, bleed: 0.08, figures: [
+  { name: "Very Chivalrous", sound: ["attack-grunt", { name: "sword-slice", at: 0.55, from: 0.2 }], asDrawn: true, fullWidth: true, floor: 610, spacing: 0.8, bleed: 0.15, figures: [
       { icon: "knightLeft" },
       { icon: "knightRight" },
   ]},
