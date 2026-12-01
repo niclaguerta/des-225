@@ -28,13 +28,8 @@
 */
 
 const SCENES = [
-  // Ordered so the number of people changes from scene to scene (8, 1, 2, 3, 1, 4, 2, 3, 1, 3, 4, 3)
-  // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further.
-  // bleed lets the two outer designers run partly off the sides so the group can be bigger.
-  // Very Serious Designers
-  { name: "Distinguished Design Professionals", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, bleed: 0.08, figures: [
-      { icon: "designersGroup" },
-  ]},
+  // Ordered so the number of people changes from scene to scene (1, 2, 3, 1, 4, 2, 3, 1, 3, 4, 3, 8);
+  // the group of 8 designers closes each cycle
   // Solo scenes (Creative, Nurturing, Busy): one figure with its props, standing at full height
   // Very Creative
   { name: "Creative Problem-Solving", sound: "paint-strokes", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
@@ -99,5 +94,11 @@ const SCENES = [
       { icon: "dishwasher", floor: 724 },
       { icon: "vacuumer", floor: 725 },
       { icon: "groceryCarrier", floor: 723 },
+  ]},
+  // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further.
+  // bleed lets the two outer designers run partly off the sides so the group can be bigger.
+  // Very Serious Designers
+  { name: "Distinguished Design Professionals", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, bleed: 0.08, figures: [
+      { icon: "designersGroup" },
   ]},
 ];
