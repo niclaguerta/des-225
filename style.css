@@ -36,7 +36,8 @@ body {
 .scene-title {
   flex-shrink: 0;
   align-self: center;
-  max-width: calc(100% - 2 * clamp(130px, 13vw, 210px));
+  /* Clear of the timer (left) and the three buttons (right, 220px wide), with a 20px gap */
+  max-width: calc(100% - 2 * max(240px, calc(11vw + 40px)));
   margin: clamp(16px, 3vh, 32px) 0 0;
   font-family: "Bagel Fat One", "Rubik", sans-serif;
   font-weight: 400;

@@ -148,8 +148,22 @@ function layoutAsDrawn(scene) {
 
 const sceneTitle = document.getElementById("sceneTitle");
 
+// Long titles shrink until they fit on one line, so a second line doesn't push the figures down
+function fitTitle() {
+  sceneTitle.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(sceneTitle).fontSize);
+  const lineHeight = () => parseFloat(getComputedStyle(sceneTitle).lineHeight);
+  while (sceneTitle.offsetHeight > lineHeight() * 1.5 && size > 16) {
+    size *= 0.95;
+    sceneTitle.style.fontSize = size + "px";
+  }
+}
+window.addEventListener("resize", fitTitle);
+document.fonts?.ready.then(fitTitle); // the title font can load after the first scene is drawn
+
 function renderScene(scene) {
   sceneTitle.textContent = scene.name;
+  fitTitle();
   sceneTitle.classList.remove("pop");
   void sceneTitle.offsetWidth; // restart the pop for each new scene
   sceneTitle.classList.add("pop");
