@@ -180,32 +180,50 @@ function renderScene(scene) {
 // blocked it plays as soon as that happens.
 const SOUND_VOLUME = 0.8; // 0 to 1, for every sound; a scene's own "volume" scales its sound on top
 let muted = false;
-let currentSound = null;
+let playing = []; // the sounds playing now for this scene
+let soundTimers = [];
 let soundBlocked = false;
 const soundCache = {};
 
-function sceneSound(scene) {
-  if (!scene.sound) return null;
-  return (soundCache[scene.sound] ??= Object.assign(new Audio(`assets/sounds/${scene.sound}.mp3`), { preload: "auto" }));
+function soundFile(name) {
+  return (soundCache[name] ??= Object.assign(new Audio(`assets/sounds/${name}.mp3`), { preload: "auto" }));
+}
+// A scene's "sound" is one name or a list played back to back. A list item can also be
+// { name, at, from }: start "at" that many seconds into the scene (instead of when the one before it
+// ends), skipping the first "from" seconds of the file (e.g. silence at its start).
+function sceneSounds(scene) {
+  return [].concat(scene.sound ?? []).map((s) => (typeof s === "string" ? { name: s } : s));
 }
 function stopSound() {
-  if (currentSound) currentSound.pause();
-  currentSound = null;
+  soundTimers.forEach(clearTimeout);
+  soundTimers = [];
+  playing.forEach((a) => { a.onended = null; a.pause(); });
+  playing = [];
 }
 function playSceneSound(scene) {
   stopSound();
-  const audio = sceneSound(scene);
-  if (!audio || muted) return; // plays even while paused, e.g. when flipping scenes with the arrow keys
-  audio.volume = Math.min(1, SOUND_VOLUME * (scene.volume ?? 1));
-  audio.currentTime = 0;
-  currentSound = audio;
-  audio.play().then(() => { soundBlocked = false; }).catch(() => { soundBlocked = true; });
+  const list = sceneSounds(scene);
+  if (!list.length || muted) return; // plays even while paused, e.g. when flipping scenes with the arrow keys
+  const volume = Math.min(1, SOUND_VOLUME * (scene.volume ?? 1));
+  const start = (i) => {
+    const item = list[i];
+    if (!item) return;
+    const audio = soundFile(item.name);
+    audio.volume = volume;
+    audio.currentTime = item.from ?? 0;
+    playing.push(audio);
+    const next = list[i + 1];
+    if (next && next.at === undefined) audio.onended = () => start(i + 1);
+    audio.play().then(() => { if (i === 0) soundBlocked = false; }).catch(() => { if (i === 0) soundBlocked = true; });
+  };
+  start(0);
+  list.forEach((item, i) => { if (i > 0 && item.at !== undefined) soundTimers.push(setTimeout(() => !soundBlocked && start(i), item.at * 1000)); });
 }
 // The first click or key press unlocks sound: play the current scene's sound then
 ["pointerdown", "keydown"].forEach((type) => document.addEventListener(type, () => {
   if (soundBlocked) { soundBlocked = false; playSceneSound(SCENES[current]); }
 }, true));
-SCENES.forEach(sceneSound); // load every sound up front so each starts right away
+SCENES.forEach((scene) => sceneSounds(scene).forEach((s) => soundFile(s.name))); // load every sound up front so each starts right away
 
 // Timer tick: a soft blip on each of the last 5 seconds before the photo. tick.mp3 holds four long,
 // flat beeps a second apart, so only the start of the first is played, faded out quickly so it

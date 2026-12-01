@@ -9,7 +9,9 @@
     top:   the same for the top edge: anything above it goes off screen.
   By default, figures in a group are packed side by side, as close as they fit.
 
-  sound: a file name in assets/sounds (without .mp3), played once when the scene starts.
+  sound: a file name in assets/sounds (without .mp3), played once when the scene starts. A list plays
+    back to back; an item can be { name, at, from } to start it "at" seconds into the scene, skipping
+    the first "from" seconds of the file.
 
   asDrawn: true keeps the figures exactly where the artwork placed them (spacing, heights and all),
   scaled together. Then floor / top go on the scene itself, in the artwork's units. A figure can
@@ -55,7 +57,7 @@ const SCENES = [
   ]},
   // Like the cowboys: the floor runs across the widest part of the knights' feet in the stirrups
   // (y = 610; the toes reach 621), and the horses' legs go off screen
-  { name: "Very Chivalrous", sound: "attack-grunt", asDrawn: true, fullWidth: true, floor: 610, spacing: 0.85, bleed: 0.08, figures: [
+  { name: "Very Chivalrous", sound: ["attack-grunt", { name: "sword-slice", at: 0.55, from: 0.2 }], asDrawn: true, fullWidth: true, floor: 610, spacing: 0.85, bleed: 0.08, figures: [
       { icon: "knightLeft" },
       { icon: "knightRight" },
   ]},
