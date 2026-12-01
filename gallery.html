@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Photo Gallery</title>
+  <title>Act Your Age! Photo Gallery</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,21 +148,20 @@
     }
     @media (prefers-reduced-motion: reduce) { .viewer figure { animation: none; } }
     .meta { display: flex; justify-content: space-between; gap: 8px; margin: 10px 2px; font-size: 0.95rem; }
-    .meta strong { font-weight: 700; }
     .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .empty { font-size: 1.2rem; padding: 48px 0; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Photos</h1>
+    <h1>Act Your Age! Photo Gallery</h1>
     <span class="count" id="count"></span>
     <div class="actions">
       <button class="primary" id="downloadAll" type="button">Download all (.zip)</button>
       <button id="deleteAll" type="button">Delete all</button>
     </div>
   </header>
-  <p class="note">Photos from the installation, newest first. They're saved in this browser on this computer only. Download them to keep a copy.</p>
+  <p class="note">Photos from the installation, newest first. They're saved in this browser on this computer only. Want a copy of yours? Click Share and we'll email it to you.</p>
   <main class="grid" id="grid"></main>
 
   <!-- Quick view: click a photo to see it large. ← → step through, Esc or a click outside closes. -->
@@ -170,7 +169,7 @@
     <button class="round prev" id="viewPrev" type="button" aria-label="Previous photo">‹</button>
     <figure>
       <img id="viewImg" alt="">
-      <figcaption class="meta"><strong id="viewScene"></strong><span id="viewWhen"></span></figcaption>
+      <figcaption class="meta"><span id="viewWhen"></span></figcaption>
       <div class="card-actions">
         <button class="small primary" id="viewShare" type="button">Share</button>
         <button class="small" id="viewSave" type="button">Download</button>
@@ -239,7 +238,7 @@
         card.className = "card";
         card.innerHTML = `
           <button class="thumb" type="button" aria-label="View larger"><img alt=""></button>
-          <figcaption class="meta"><strong></strong><span></span></figcaption>
+          <figcaption class="meta"><span></span></figcaption>
           <div class="card-actions">
             <button class="small primary" type="button" data-act="share">Share</button>
             <button class="small" type="button" data-act="save">Download</button>
@@ -247,7 +246,6 @@
           </div>`;
         card.querySelector("img").src = url;
         card.querySelector("img").alt = `Photo for "${p.scene}", ${when}`;
-        card.querySelector("strong").textContent = p.scene || "Photo";
         card.querySelector(".meta span").textContent = when;
         card.querySelector(".thumb").onclick = () => openViewer(p.id);
         card.querySelector('[data-act="share"]').onclick = () => startShare(p);
@@ -295,7 +293,6 @@
       const p = photos[i];
       viewImg.src = urls[i];
       viewImg.alt = `Photo for "${p.scene}", ${whens[i]}`;
-      document.getElementById("viewScene").textContent = p.scene || "Photo";
       document.getElementById("viewWhen").textContent = whens[i];
       document.getElementById("viewPos").textContent = `${i + 1} / ${photos.length}`;
       document.getElementById("viewPrev").disabled = i === 0;
