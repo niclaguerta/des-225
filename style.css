@@ -96,7 +96,8 @@ body {
   font-family: "Rubik", sans-serif;
   font-weight: 800;
   font-size: 8px;             /* in the circle's 64-unit drawing, so it scales with the timer */
-  letter-spacing: 0.3px;
+  letter-spacing: 1px;
+  word-spacing: 1.5px;
   fill: var(--ink);
   stroke: var(--cream);       /* cream outline so it reads over any background colour */
   stroke-width: 2.6px;
