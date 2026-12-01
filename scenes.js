@@ -76,7 +76,7 @@ const SCENES = [
       { icon: "wheelchairBaller", floor: 812 },
   ]},
   // The ghost's wavy hem is cut a little higher so it meets the floor across its width
-  { name: "Very Spooky", sound: "wolf-howl", asDrawn: true, fullWidth: true, floor: 763, figures: [
+  { name: "Very Spooky", sound: "wolf-howl", volume: 0.75, asDrawn: true, fullWidth: true, floor: 763, figures: [
       { icon: "witch", floor: 763 },
       { icon: "ghost", floor: 758 },
       { icon: "vampire", floor: 763 },
