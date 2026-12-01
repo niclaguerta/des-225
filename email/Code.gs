@@ -14,7 +14,7 @@ const EMAIL_KEY = "1Lfv3rP-ozw2W8psVdLVJoOJ";
 // What the email says. Change these freely.
 const SENDER_NAME = "Nicole Laguerta";
 const SUBJECT = "Look at you go! 📸";
-const MESSAGE = "Thanks for striking a pose! Here's your photo from the installation.";
+const MESSAGE = "Thanks for participating! Here's your photo from the installation.";
 
 // Your signature, copied from Gmail (Settings > Signature), shown under the photo
 const SIGNATURE_LINES = ["Nicole Laguerta", "Master of Fine Arts Student in Design", "University of California, Davis"];
