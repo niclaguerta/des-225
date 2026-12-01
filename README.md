@@ -66,7 +66,7 @@ python3 -m http.server 8000
 
 ## Email a photo
 
-In the gallery, **Share** lets a visitor type their address and get the photo emailed to them. The email is sent by a small free Google Apps Script ("DES 225 photo email") running on the UC Davis Google account, so photos arrive from that address with "Nicole Laguerta" as the sender. Addresses aren't saved anywhere, and the box is cleared after each send so the next visitor can't see it. The account can send 1,500 of these emails a day.
+In the gallery, **Share** lets a visitor type their address and get the photo emailed to them. Friends in the same photo can add their addresses too, separated by commas (up to 5, set by `MAX_RECIPIENTS` in both `email/Code.gs` and `gallery.html`); each person gets their own copy, so nobody sees the others' addresses. The email is sent by a small free Google Apps Script ("DES 225 photo email") running on the UC Davis Google account, so photos arrive from that address with "Nicole Laguerta" as the sender. Addresses aren't saved anywhere, and the box is cleared after each send so the next visitor can't see it. The account can send 1,500 of these emails a day.
 
 It's set up and live. To set it up again on another account (the Email button stays hidden while `EMAIL_URL` is empty):
 

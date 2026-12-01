@@ -138,6 +138,7 @@
     .email-row input:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
     .email-status { min-height: 1.4em; margin-top: 8px; font-weight: 700; }
     .email-status.error { color: #b3123f; }
+    .email-hint { font-size: 0.9rem; margin: -2px 0 8px; }
     .link-btn { background: none; border: 0; padding: 4px 0; margin-top: 4px; font: inherit; font-size: 0.9rem; color: var(--ink); text-decoration: underline; cursor: pointer; box-shadow: none; }
     .link-btn:hover, .link-btn:active { transform: none; box-shadow: none; opacity: 0.7; }
     @media (max-width: 600px) {
@@ -179,8 +180,9 @@
       <!-- Visitor types their address here. autocomplete is off so the next visitor never sees it suggested. -->
       <form class="email-form" id="emailForm" hidden>
         <label for="emailTo">Type your email to get this photo</label>
+        <p class="email-hint" id="emailHint">Posed with friends? Add their emails too, separated by commas (up to 5).</p>
         <div class="email-row">
-          <input id="emailTo" type="email" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@example.com">
+          <input id="emailTo" type="text" inputmode="email" aria-describedby="emailHint" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@example.com, friend@example.com">
           <button class="small primary" id="emailSend" type="submit">Send</button>
           <button class="small" id="emailCancel" type="button">Cancel</button>
         </div>
@@ -355,6 +357,7 @@
       emailTo.value = "";
       setStatus("");
       emailSend.disabled = false;
+      updateSendLabel();
     }
     // Share: open the photo large with the "type your email" box ready. Without the email
     // service set up, Share goes straight to the Mac's share menu instead.
@@ -377,24 +380,50 @@
       r.readAsDataURL(blob);
     });
 
+    // Several addresses can go in the box, separated by commas, semicolons or spaces
+    const MAX_RECIPIENTS = 5; // same limit as MAX_RECIPIENTS in email/Code.gs
+    const looksLikeEmail = (a) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(a);
+    function addresses() {
+      const list = emailTo.value.split(/[\s,;]+/).filter(Boolean);
+      return list.filter((a, i) => list.findIndex((b) => b.toLowerCase() === a.toLowerCase()) === i);
+    }
+    function updateSendLabel() {
+      const n = addresses().length;
+      emailSend.textContent = n > 1 ? `Send to ${n}` : "Send";
+    }
+    emailTo.addEventListener("input", () => { updateSendLabel(); if (emailStatus.classList.contains("error")) setStatus(""); });
+
     emailForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const p = photos.find((x) => x.id === viewingId);
-      const to = emailTo.value.trim();
-      if (!p || !to) return;
+      const to = addresses();
+      if (!p) return;
+      if (!to.length) { setStatus("Type at least one email address.", true); emailTo.focus(); return; }
+      if (to.length > MAX_RECIPIENTS) { setStatus(`Up to ${MAX_RECIPIENTS} addresses at a time, please.`, true); return; }
+      const bad = to.filter((a) => !looksLikeEmail(a));
+      if (bad.length) { setStatus(`Check ${bad.join(", ")}: ${bad.length > 1 ? "those don't" : "that doesn't"} look like an email address.`, true); return; }
       emailSend.disabled = true;
-      setStatus("Sending…");
+      setStatus(to.length > 1 ? `Sending to ${to.length}…` : "Sending…");
       try {
         // text/plain keeps this a "simple" request, which Apps Script accepts from another site
         const res = await fetch(EMAIL_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ key: EMAIL_KEY, email: to, photo: await blobToBase64(p.blob), filename: fileName(p) }),
+          body: JSON.stringify({ key: EMAIL_KEY, emails: to, photo: await blobToBase64(p.blob), filename: fileName(p) }),
         });
         const out = await res.json();
         if (!out.ok) throw new Error(out.error || "Couldn't send.");
-        emailTo.value = ""; // don't leave the address on screen for the next visitor
-        setStatus(`Sent! Check your inbox (and spam folder).`);
+        const failed = out.failed || [];
+        if (failed.length) {
+          // Some went out: keep only the ones that didn't in the box so they can be fixed and resent
+          emailTo.value = failed.map((f) => f.email).join(", ");
+          updateSendLabel();
+          setStatus(`Sent to ${out.sent.length} of ${to.length}. Didn't send to ${failed.map((f) => f.email).join(", ")}. Check and try again.`, true);
+          return;
+        }
+        emailTo.value = ""; // don't leave the addresses on screen for the next visitor
+        updateSendLabel();
+        setStatus(to.length > 1 ? `Sent to all ${to.length}! Check your inboxes (and spam folders).` : "Sent! Check your inbox (and spam folder).");
         hideFormTimer = setTimeout(closeEmailForm, 4000);
       } catch (err) {
         const offline = err instanceof TypeError; // fetch couldn't reach the server

@@ -26,32 +26,49 @@ const SIGNATURE_HTML =
   '</div>';
 
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const MAX_RECIPIENTS = 5; // per Share, so a typo or prank can't use up the daily limit
+const EMAIL_PATTERN = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
 
+// Takes { key, emails: [...], photo, filename } (or a single "email") and sends each address its
+// own copy, so nobody sees the others' addresses. Replies with which addresses got it and which didn't.
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     if (data.key !== EMAIL_KEY) return reply({ ok: false, error: "Not allowed." });
 
-    const to = String(data.email || "").trim();
-    if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(to)) return reply({ ok: false, error: "That email address doesn't look right." });
+    const list = [].concat(data.emails || data.email || []).map((a) => String(a).trim()).filter(Boolean);
+    const emails = list.filter((a, i) => list.findIndex((b) => b.toLowerCase() === a.toLowerCase()) === i);
+    if (!emails.length) return reply({ ok: false, error: "Type at least one email address." });
+    if (emails.length > MAX_RECIPIENTS) return reply({ ok: false, error: `Up to ${MAX_RECIPIENTS} addresses at a time, please.` });
 
     const bytes = Utilities.base64Decode(String(data.photo || ""));
     if (!bytes.length || bytes.length > MAX_PHOTO_BYTES) return reply({ ok: false, error: "The photo is missing or too large." });
-    if (MailApp.getRemainingDailyQuota() < 1) return reply({ ok: false, error: "Today's email limit is used up. Try again tomorrow." });
 
     const name = String(data.filename || "photo.jpg").replace(/[^\w.-]/g, "_");
     const photo = Utilities.newBlob(bytes, "image/jpeg", name);
 
-    MailApp.sendEmail({
-      to: to,
-      subject: SUBJECT,
-      name: SENDER_NAME,
-      body: MESSAGE + "\n\n" + SIGNATURE_LINES.join("\n"),
-      htmlBody: `<p>${MESSAGE}</p><p><img src="cid:photo" alt="Your photo" style="max-width:100%"></p>${SIGNATURE_HTML}`,
-      inlineImages: { photo: photo },
-      attachments: [photo],
-    });
-    return reply({ ok: true, remaining: MailApp.getRemainingDailyQuota() });
+    const sent = [];
+    const failed = [];
+    for (const to of emails) {
+      if (!EMAIL_PATTERN.test(to)) { failed.push({ email: to, error: "doesn't look like an email address" }); continue; }
+      if (MailApp.getRemainingDailyQuota() < 1) { failed.push({ email: to, error: "today's email limit is used up" }); continue; }
+      try {
+        MailApp.sendEmail({
+          to: to,
+          subject: SUBJECT,
+          name: SENDER_NAME,
+          body: MESSAGE + "\n\n" + SIGNATURE_LINES.join("\n"),
+          htmlBody: `<p>${MESSAGE}</p><p><img src="cid:photo" alt="Your photo" style="max-width:100%"></p>${SIGNATURE_HTML}`,
+          inlineImages: { photo: photo },
+          attachments: [photo],
+        });
+        sent.push(to);
+      } catch (err) {
+        failed.push({ email: to, error: String(err) });
+      }
+    }
+    return reply({ ok: sent.length > 0, sent: sent, failed: failed, remaining: MailApp.getRemainingDailyQuota(),
+      error: sent.length ? undefined : "Couldn't send: " + failed.map((f) => `${f.email} (${f.error})`).join(", ") });
   } catch (err) {
     return reply({ ok: false, error: "Couldn't send: " + err });
   }
