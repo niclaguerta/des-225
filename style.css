@@ -194,6 +194,18 @@ body {
   text-shadow: 8px 8px 0 var(--ink);
 }
 .countdown[hidden] { display: none; }
+/* Tells people what to do during the photo countdown (stays put while the numbers pop) */
+.countdown-label {
+  padding: 0.25em 0.9em;
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 6px 6px 0 var(--ink);
+  font-family: "Bagel Fat One", "Rubik", sans-serif;
+  font-size: clamp(1.6rem, 4.5vh, 3rem);
+  line-height: 1.1;
+  animation: badge-in 0.4s cubic-bezier(.34, 1.56, .64, 1) both;
+}
 /* When the countdown ends: hide the timer, countdown, preview and buttons right away (no fade),
    so they aren't on the wall in the photo. They come back with the next scene. */
 .snapping .timer, .snapping .timer-label, .snapping .countdown, .snapping .viewfinder, .snapping .fs-btn { visibility: hidden; transition: none; }
@@ -302,7 +314,7 @@ body {
 .is-fullscreen.idle .fs-btn { opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-title.pop, .figure, .countdown-num.tick, .photo, .cam-badge, .cam-rec, .vf-rec { animation: none; }
+  .scene-title.pop, .figure, .countdown-num.tick, .photo, .cam-badge, .countdown-label, .cam-rec, .vf-rec { animation: none; }
   .viewfinder { transition: none; }
   .bg { filter: none; }
 }
