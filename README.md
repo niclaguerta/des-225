@@ -54,7 +54,7 @@ To add new artwork, each figure becomes an entry in `icons.js` holding its SVG p
 
 Silhouettes from the "very serious designers", "very serious athletes", "very yeehaw", "very responsible adults", "very outdoorsy", "very sporty", "very productive", "very spooky", "very chivalrous", "very creative", "very nurturing" and "very busy" artworks.
 
-Sound effects by Dragon Studio (keyboard typing, wolf howl, sword slice, dubstep), flutie8211 (vacuum), freesound_community (paint strokes, yay, referee whistle), lazychillzone (yeehaw), loswin23 (bird chirp), phatphrogstudio (attack grunt), Universfield (exertion grunts, pouring water), geriart (camera shutter) and freesound_community (countdown beep).
+Sound effects by Dragon Studio (keyboard typing, wolf howl, sword slice, dubstep), flutie8211 (vacuum), freesound_community (paint strokes, yay, referee whistle), lazychillzone (yeehaw), loswin23 (bird chirp), phatphrogstudio (attack grunt), Universfield (exertion grunts, pouring water, water splash), geriart (camera shutter) and freesound_community (countdown beep).
 
 ## Run locally
 

@@ -71,7 +71,7 @@ const SCENES = [
   ]},
   // Each figure's floor sits just above its rounded soles, so every foot meets the edge flat
   // Very Outdoorsy
-  { name: "Environmental Engagement", sound: "bird-chirp", asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
+  { name: "Environmental Engagement", sound: ["bird-chirp", "water-splash"], asDrawn: true, fullWidth: true, floor: 813, spacing: 0.85, figures: [
       { icon: "golfer", floor: 812 },
       { icon: "hiker", floor: 814 },
       { icon: "angler", floor: 813 },
