@@ -48,7 +48,7 @@ const SCENES = [
   // Floor a few units above the soles' rounded bottoms (837), so every foot meets the edge flat
   // A trio: the pointing dancer was taken out, and the drinker slides over (dx) to close the gap
   // Very Responsible Adults
-  { name: "Professional Conduct", sound: "80s-scream", asDrawn: true, fullWidth: true, floor: 833, spacing: 0.9, figures: [
+  { name: "Professional Conduct", sound: "dubstep", asDrawn: true, fullWidth: true, floor: 833, spacing: 0.9, figures: [
       { icon: "bottleDrinker", dx: 350 },
       { icon: "handsUp" },
       { icon: "cupToast" },
