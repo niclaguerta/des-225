@@ -291,7 +291,7 @@ body {
 .fs-btn .icon-exit { display: none; }
 
 /* Pause button sits just left of the fullscreen button */
-.pause-btn { right: 92px; }
+.pause-btn { right: 164px; }
 .pause-btn .icon-play { display: none; fill: var(--ink); stroke-width: 2; }
 .is-paused .pause-btn { background: var(--pink); }
 .is-paused .pause-btn .icon-pause { display: none; }
@@ -299,7 +299,7 @@ body {
 /* Keep the button visible while paused, even when fullscreen hides the controls */
 .is-fullscreen.idle.is-paused .pause-btn { opacity: 1; pointer-events: auto; }
 /* Mute button sits just left of the pause button */
-.mute-btn { right: 164px; }
+.mute-btn { right: 92px; }
 .mute-btn .icon-muted { display: none; }
 .is-muted .mute-btn { background: var(--pink); }
 .is-muted .mute-btn .icon-sound { display: none; }
@@ -346,12 +346,12 @@ body {
   -webkit-text-stroke: 8px var(--ink);
   paint-order: stroke fill;
   text-shadow: 10px 10px 0 var(--ink);
-  /* Pops in, then rocks gently side to side */
-  animation: title-in 0.6s cubic-bezier(.34, 1.56, .64, 1) both, tilt 1.8s 0.6s ease-in-out infinite alternate;
+  /* Pops in, then gently grows and shrinks */
+  animation: title-in 0.6s cubic-bezier(.34, 1.56, .64, 1) both, breathe 1.4s 0.6s ease-in-out infinite alternate;
 }
-@keyframes tilt {
-  from { rotate: -3deg; }
-  to   { rotate: 3deg; }
+@keyframes breathe {
+  from { scale: 1; }
+  to   { scale: 1.08; }
 }
 .intro-sub {
   padding: 0.6em 1.1em;       /* two lines, broken after "adults" in index.html */
@@ -391,10 +391,20 @@ body {
   transition: transform 0.12s, box-shadow 0.12s;
   animation: title-in 0.6s 0.24s cubic-bezier(.34, 1.56, .64, 1) both, start-pulse 1.6s 1s ease-in-out infinite;
 }
-.start-btn:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 var(--ink); }
+.start-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 var(--ink);
+  /* Fast wiggle while hovered (title-in stays in the list so the button doesn't pop in again) */
+  animation: title-in 0.6s 0.24s cubic-bezier(.34, 1.56, .64, 1) both, wiggle 0.32s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -7deg; }
+  75% { rotate: 7deg; }
+}
 .start-btn:active { transform: translate(6px, 6px); box-shadow: 2px 2px 0 var(--ink); }
 .start-btn:focus-visible { outline: 4px solid var(--cream); outline-offset: 6px; }
 @keyframes start-pulse { 50% { scale: 1.06; } }
 @media (prefers-reduced-motion: reduce) {
-  .intro-title, .intro-sub, .intro-how, .start-btn { animation: none; }
+  .intro-title, .intro-sub, .intro-how, .start-btn, .start-btn:hover { animation: none; }
 }
