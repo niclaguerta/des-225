@@ -229,7 +229,7 @@ SCENES.forEach((scene) => sceneSounds(scene).forEach((s) => soundFile(s.name)));
 // flat beeps a second apart, so only the start of the first is played, faded out quickly so it
 // sounds like a gentle blip rather than an alarm.
 const tickSound = Object.assign(new Audio("assets/sounds/tick.mp3"), { preload: "auto" });
-const TICK_VOLUME = 0.15; // relative to SOUND_VOLUME; the beep is much louder than the other sounds
+const TICK_VOLUME = 0.08; // relative to SOUND_VOLUME; the beep is much louder than the other sounds
 const TICK_LENGTH = 0.18; // seconds of beep per tick
 const TICK_FADE = 0.08;   // the last part of that, faded to silence
 let tickFade;
@@ -398,7 +398,7 @@ const shutterSound = Object.assign(new Audio("assets/sounds/shutter.mp3"), { pre
 const SHUTTER_START = 0.5; // seconds; the file opens with ~0.56s of silence, so skip it to click with the flash
 // The shutter recording is very quiet, and a plain <audio> can't go past 100%, so it runs through the
 // browser's audio mixer with this much extra gain (its loudest point is ~17% of full, so up to ~5 is safe).
-const SHUTTER_BOOST = 2.5;
+const SHUTTER_BOOST = 4;
 let shutterMixer = null;
 function boostShutter() {
   if (shutterMixer) return;
