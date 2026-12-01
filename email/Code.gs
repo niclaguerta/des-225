@@ -12,7 +12,7 @@
 const EMAIL_KEY = "1Lfv3rP-ozw2W8psVdLVJoOJ";
 
 // What the email says. Change these freely.
-const SENDER_NAME = "DES 225 Silhouette Installation";
+const SENDER_NAME = "Nicole Laguerta";
 const SUBJECT = "Your silhouette photo";
 const MESSAGE = "Thanks for playing! Here's your photo from the silhouette installation.";
 

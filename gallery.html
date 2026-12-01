@@ -138,6 +138,8 @@
     .email-row input:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
     .email-status { min-height: 1.4em; margin-top: 8px; font-weight: 700; }
     .email-status.error { color: #b3123f; }
+    .link-btn { background: none; border: 0; padding: 4px 0; margin-top: 4px; font: inherit; font-size: 0.9rem; color: var(--ink); text-decoration: underline; cursor: pointer; box-shadow: none; }
+    .link-btn:hover, .link-btn:active { transform: none; box-shadow: none; opacity: 0.7; }
     @media (max-width: 600px) {
       .viewer[open] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; }
       .viewer figure { grid-column: 1 / -1; grid-row: 1; }
@@ -170,7 +172,6 @@
       <img id="viewImg" alt="">
       <figcaption class="meta"><strong id="viewScene"></strong><span id="viewWhen"></span></figcaption>
       <div class="card-actions">
-        <button class="small primary" id="viewEmail" type="button" hidden>Email</button>
         <button class="small primary" id="viewShare" type="button">Share</button>
         <button class="small" id="viewSave" type="button">Download</button>
         <button class="small" id="viewDelete" type="button">Delete</button>
@@ -178,12 +179,13 @@
       </div>
       <!-- Visitor types their address here. autocomplete is off so the next visitor never sees it suggested. -->
       <form class="email-form" id="emailForm" hidden>
-        <label for="emailTo">Email this photo to</label>
+        <label for="emailTo">Type your email to get this photo</label>
         <div class="email-row">
           <input id="emailTo" type="email" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@example.com">
           <button class="small primary" id="emailSend" type="submit">Send</button>
           <button class="small" id="emailCancel" type="button">Cancel</button>
         </div>
+        <button class="link-btn" id="emailOther" type="button">Or share another way (AirDrop, Messages…)</button>
         <p class="email-status" id="emailStatus" role="status"></p>
       </form>
     </figure>
@@ -248,7 +250,7 @@
         card.querySelector("strong").textContent = p.scene || "Photo";
         card.querySelector(".meta span").textContent = when;
         card.querySelector(".thumb").onclick = () => openViewer(p.id);
-        card.querySelector('[data-act="share"]').onclick = () => sharePhoto(p);
+        card.querySelector('[data-act="share"]').onclick = () => startShare(p);
         card.querySelector('[data-act="save"]').onclick = () => download(p.blob, fileName(p));
         card.querySelector('[data-act="delete"]').onclick = () => deletePhoto(p);
         return card;
@@ -310,7 +312,7 @@
     document.getElementById("viewClose").onclick = () => viewer.close();
     document.getElementById("viewShare").onclick = () => {
       const p = photos.find((x) => x.id === viewingId);
-      if (p) sharePhoto(p);
+      if (p) startShare(p);
     };
     document.getElementById("viewSave").onclick = () => {
       const p = photos.find((x) => x.id === viewingId);
@@ -337,16 +339,14 @@
     /* ---------- Email a photo ----------
        Sends through the Google Apps Script in email/Code.gs (setup: README, "Email a photo").
        Paste the web app address it gives you into EMAIL_URL. Until then the Email button stays hidden. */
-    const EMAIL_URL = "";
+    const EMAIL_URL = "https://script.google.com/macros/s/AKfycbwSDIauwQoSqM2gMKdR8mkoXqVr4bt783Ih2sc-h2A91_iTzgz-UB1PvnrGB2nk7BDE/exec";
     const EMAIL_KEY = "1Lfv3rP-ozw2W8psVdLVJoOJ"; // must match EMAIL_KEY in email/Code.gs
 
-    const emailBtn = document.getElementById("viewEmail");
     const emailForm = document.getElementById("emailForm");
     const emailTo = document.getElementById("emailTo");
     const emailSend = document.getElementById("emailSend");
     const emailStatus = document.getElementById("emailStatus");
     let hideFormTimer;
-    emailBtn.hidden = !EMAIL_URL;
 
     function setStatus(text, isError) {
       emailStatus.textContent = text;
@@ -359,10 +359,17 @@
       setStatus("");
       emailSend.disabled = false;
     }
-    emailBtn.onclick = () => {
-      closeEmailForm();
+    // Share: open the photo large with the "type your email" box ready. Without the email
+    // service set up, Share goes straight to the Mac's share menu instead.
+    function startShare(p) {
+      if (!EMAIL_URL) return sharePhoto(p);
+      openViewer(p.id);
       emailForm.hidden = false;
       emailTo.focus();
+    }
+    document.getElementById("emailOther").onclick = () => {
+      const p = photos.find((x) => x.id === viewingId);
+      if (p) sharePhoto(p);
     };
     document.getElementById("emailCancel").onclick = closeEmailForm;
 

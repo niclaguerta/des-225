@@ -31,7 +31,7 @@ It uses the browser's built-in camera API, so no extra library is needed. It alw
 
 Every photo is saved in the browser on the laptop running the installation. To see them, open `gallery.html` (https://niclaguerta.github.io/des-225/gallery.html) **on the same laptop, in the same browser**. Click a photo to see it larger (← → step through, Esc or a click outside closes). From there you can download one photo or all of them as a .zip, or delete them.
 
-**Share** opens the Mac's share menu to send a photo by AirDrop (straight to a visitor's iPhone nearby, no contact details needed), Messages or Mail. Messages and Mail send from your own number and email. If the browser can't open the share menu, Share downloads the photo instead so you can attach it by hand.
+**Share** opens the photo large with a box where a visitor types their email; **Send** emails them the photo from your UC Davis address, with your name as the sender (see Email a photo). Below the box, **Or share another way** opens the Mac's share menu for AirDrop, Messages or Mail instead.
 
 - Photos never leave the laptop; nothing is uploaded.
 - They stay until you delete them or clear the browser's site data, so download a .zip after the exhibition.
@@ -66,9 +66,9 @@ python3 -m http.server 8000
 
 ## Email a photo
 
-In the gallery's quick view, **Email** lets a visitor type their address and get the photo emailed to them. The email is sent by a small free Google Apps Script running on a Gmail account you set up for the exhibit. Addresses aren't saved anywhere, and the box is cleared after each send so the next visitor can't see it. Gmail allows about 100 of these emails a day.
+In the gallery, **Share** lets a visitor type their address and get the photo emailed to them. The email is sent by a small free Google Apps Script ("DES 225 photo email") running on the UC Davis Google account, so photos arrive from that address with "Nicole Laguerta" as the sender. Addresses aren't saved anywhere, and the box is cleared after each send so the next visitor can't see it. The account can send 1,500 of these emails a day.
 
-The Email button stays hidden until the script is set up:
+It's set up and live. To set it up again on another account (the Email button stays hidden while `EMAIL_URL` is empty):
 
 1. Make a new Gmail account just for the exhibit (visitors will see it as the sender).
 2. Signed in as that account, go to [script.google.com](https://script.google.com) and click **New project**.
