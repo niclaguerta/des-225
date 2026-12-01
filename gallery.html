@@ -263,7 +263,7 @@
       const file = new File([p.blob], fileName(p), { type: "image/jpeg" });
       if (navigator.canShare?.({ files: [file] })) {
         try {
-          await navigator.share({ files: [file], title: "Your silhouette photo" });
+          await navigator.share({ files: [file], title: "Look at you go! 📸" });
         } catch (err) {
           if (err.name !== "AbortError") { console.warn("Share failed, downloading instead:", err); download(p.blob, fileName(p)); }
         }

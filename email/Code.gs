@@ -13,8 +13,8 @@ const EMAIL_KEY = "1Lfv3rP-ozw2W8psVdLVJoOJ";
 
 // What the email says. Change these freely.
 const SENDER_NAME = "Nicole Laguerta";
-const SUBJECT = "Your silhouette photo";
-const MESSAGE = "Thanks for playing! Here's your photo from the silhouette installation.";
+const SUBJECT = "Look at you go! 📸";
+const MESSAGE = "Thanks for striking a pose! Here's your photo from the installation.";
 
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
@@ -30,7 +30,7 @@ function doPost(e) {
     if (!bytes.length || bytes.length > MAX_PHOTO_BYTES) return reply({ ok: false, error: "The photo is missing or too large." });
     if (MailApp.getRemainingDailyQuota() < 1) return reply({ ok: false, error: "Today's email limit is used up. Try again tomorrow." });
 
-    const name = String(data.filename || "silhouette-photo.jpg").replace(/[^\w.-]/g, "_");
+    const name = String(data.filename || "photo.jpg").replace(/[^\w.-]/g, "_");
     const photo = Utilities.newBlob(bytes, "image/jpeg", name);
 
     MailApp.sendEmail({
@@ -38,7 +38,7 @@ function doPost(e) {
       subject: SUBJECT,
       name: SENDER_NAME,
       body: MESSAGE,
-      htmlBody: `<p>${MESSAGE}</p><p><img src="cid:photo" alt="Your silhouette photo" style="max-width:100%"></p>`,
+      htmlBody: `<p>${MESSAGE}</p><p><img src="cid:photo" alt="Your photo" style="max-width:100%"></p>`,
       inlineImages: { photo: photo },
       attachments: [photo],
     });
