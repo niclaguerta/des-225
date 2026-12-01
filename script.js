@@ -331,20 +331,29 @@ const flashEl = document.getElementById("flash");
 const photoEl = document.getElementById("photo");
 let camReady = false;
 
-// Prefer the laptop's own camera over a phone (Continuity Camera) or other plugged-in cameras
-const BUILT_IN_CAMERA = /facetime|built-?in|integrated/i;
+// Which camera to use: a plugged-in webcam (USB) first, then the laptop's own camera. Phones
+// (Continuity Camera) and virtual cameras from apps like Zoom or OBS are only used if nothing else is there.
+const BUILT_IN_CAMERA = /facetime|built-?in|integrated|macbook|imac/i;
+const AVOID_CAMERA = /iphone|ipad|continuity|desk view|virtual|obs|zoom|snap camera|teams/i;
+function pickCamera(cameras) {
+  const usable = cameras.filter((d) => !AVOID_CAMERA.test(d.label));
+  return usable.find((d) => !BUILT_IN_CAMERA.test(d.label)) // external webcam
+    ?? usable.find((d) => BUILT_IN_CAMERA.test(d.label))    // laptop camera
+    ?? cameras[0];
+}
 
 async function startCamera() {
   const media = navigator.mediaDevices;
-  const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
+  const size = { width: { ideal: 1920 }, height: { ideal: 1080 } };
   let stream = await media.getUserMedia({ video: size, audio: false });
   // Camera names are only visible after permission is granted, so check them now
-  const builtIn = (await media.enumerateDevices())
-    .find((d) => d.kind === "videoinput" && BUILT_IN_CAMERA.test(d.label));
+  const cameras = (await media.enumerateDevices()).filter((d) => d.kind === "videoinput");
+  console.info("Cameras found:", cameras.map((d) => d.label).join(", "));
+  const best = pickCamera(cameras);
   const using = stream.getVideoTracks()[0];
-  if (builtIn && using.getSettings().deviceId !== builtIn.deviceId) {
+  if (best && using.getSettings().deviceId !== best.deviceId) {
     using.stop();
-    stream = await media.getUserMedia({ video: { ...size, deviceId: { exact: builtIn.deviceId } }, audio: false });
+    stream = await media.getUserMedia({ video: { ...size, deviceId: { exact: best.deviceId } }, audio: false });
   }
   if (paused) { stream.getTracks().forEach((t) => t.stop()); return; } // paused while it was starting
   cam.srcObject = stream;
