@@ -23,7 +23,7 @@ Browsers don't play sound until someone has clicked or pressed a key on the page
 
 ## Webcam photo
 
-The last 5 seconds of each scene count down on screen with a camera badge, and a live, mirrored camera preview appears in the top-right corner so people can line up. Then the webcam takes a photo (mirrored like a selfie). The photo shows for 6 seconds, then the next scene starts. Change `COUNTDOWN` and `PHOTO_SECONDS` at the top of `script.js` to adjust.
+The last 5 seconds of each scene count down on screen with a camera badge, and a live, mirrored camera preview appears in the top-right corner so people can line up. Then the timer, countdown, preview and buttons disappear, and a moment later (`SNAP_DELAY`) the webcam takes the photo, so none of them are on the wall in it. The photo is saved as the camera sees it, not mirrored. The photo shows for 6 seconds, then the next scene starts. Change `COUNTDOWN` and `PHOTO_SECONDS` at the top of `script.js` to adjust.
 
 It uses the browser's built-in camera API, so no extra library is needed. It always picks the laptop's built-in camera (FaceTime HD) over an iPhone or other camera, if one is there. The browser asks for camera permission the first time; click Allow. The camera only works on `https://` pages or `localhost`, which includes the GitHub Pages site. If permission is refused or there is no camera, scenes advance without photos. While paused, the timer stops, no photos are taken, and the camera is fully turned off (the Mac's green camera light goes out). Resuming turns it back on.
 

@@ -4,6 +4,9 @@
 const SCENE_SECONDS = 20;
 const COUNTDOWN = 5;      // the last seconds of each scene count down to a webcam photo
 const PHOTO_SECONDS = 6;  // how long the photo stays up before the next scene
+// When the countdown ends, the timer, countdown and preview are hidden first, and the photo is taken
+// this long after, so they're off the wall by the time the camera grabs its frame (cameras lag a bit)
+const SNAP_DELAY = 0.4;   // seconds
 const UPDATE_CHECK_SECONDS = 60; // how often to check whether a newer version is live
 const VERSION = new URL(document.currentScript.src).searchParams.get("v"); // the ?v= this page loaded
 
@@ -256,6 +259,7 @@ let remaining = SCENE_SECONDS * 1000;
 let paused = false;
 let last = performance.now();
 let photoUntil = 0; // while a photo is showing: when to move on
+let snapAt = 0;     // after the countdown: when to take the photo
 
 function goTo(i) {
   // A newer version is live: load it now, between scenes (see Auto-update below)
@@ -268,6 +272,8 @@ function goTo(i) {
   current = next;
   remaining = SCENE_SECONDS * 1000;
   photoUntil = 0;
+  snapAt = 0;
+  document.body.classList.remove("snapping");
   photoEl.hidden = true;
   renderScene(SCENES[current]);
   playSceneSound(SCENES[current]);
@@ -293,16 +299,23 @@ function tick(now) {
   last = now;
   if (paused) {
     if (photoUntil) photoUntil += dt; // hold the photo on screen while paused
+    if (snapAt) snapAt += dt;
   } else if (photoUntil) {
     if (now >= photoUntil) goTo(current + 1);
+  } else if (snapAt) {
+    if (now >= snapAt) {
+      snapAt = 0;
+      takePhoto();
+      photoUntil = now + PHOTO_SECONDS * 1000;
+    }
   } else {
     remaining -= dt;
     if (remaining <= 0) {
       remaining = 0;
       updateTimer();
       if (camReady) {
-        takePhoto();
-        photoUntil = now + PHOTO_SECONDS * 1000;
+        document.body.classList.add("snapping"); // clear the timer etc. off the screen first
+        snapAt = now + SNAP_DELAY * 1000;
       } else goTo(current + 1);
     } else updateTimer();
   }
@@ -417,7 +430,8 @@ function boostShutter() {
   shutterMixer?.resume();
 }, true));
 
-// Grab the current camera frame, mirrored like a selfie so it lines up with the silhouette
+// Grab the current camera frame as the camera sees it (not mirrored, so writing reads the right way;
+// only the live preview is mirrored, like a selfie)
 function takePhoto() {
   if (!muted) {
     shutterMixer?.resume();
@@ -428,8 +442,6 @@ function takePhoto() {
   const w = cam.videoWidth, h = cam.videoHeight;
   const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
   const ctx = canvas.getContext("2d");
-  ctx.translate(w, 0);
-  ctx.scale(-1, 1);
   ctx.drawImage(cam, 0, 0, w, h);
   photoEl.src = canvas.toDataURL("image/jpeg", 0.9);
   photoEl.hidden = false;

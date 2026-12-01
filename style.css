@@ -141,7 +141,7 @@ body {
 .cam {
   display: block;
   width: 100%;
-  transform: scaleX(-1); /* mirror, like a selfie (the photo is mirrored too) */
+  transform: scaleX(-1); /* mirror, like a selfie (the saved photo isn't mirrored) */
 }
 .vf-rec {
   position: absolute;
@@ -176,6 +176,10 @@ body {
   text-shadow: 8px 8px 0 var(--ink);
 }
 .countdown[hidden] { display: none; }
+/* When the countdown ends: hide the timer, countdown, preview and buttons right away (no fade),
+   so they aren't on the wall in the photo. They come back with the next scene. */
+.snapping .timer, .snapping .countdown, .snapping .viewfinder, .snapping .fs-btn { visibility: hidden; transition: none; }
+.snapping.is-paused .pause-btn { visibility: visible; } /* paused right then: keep a way to resume */
 .countdown-num.tick { animation: count 1s ease-out both; }
 
 .cam-badge {
