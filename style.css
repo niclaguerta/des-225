@@ -346,7 +346,12 @@ body {
   -webkit-text-stroke: 8px var(--ink);
   paint-order: stroke fill;
   text-shadow: 10px 10px 0 var(--ink);
-  animation: title-in 0.6s cubic-bezier(.34, 1.56, .64, 1) both;
+  /* Pops in, then rocks gently side to side */
+  animation: title-in 0.6s cubic-bezier(.34, 1.56, .64, 1) both, tilt 1.8s 0.6s ease-in-out infinite alternate;
+}
+@keyframes tilt {
+  from { rotate: -3deg; }
+  to   { rotate: 3deg; }
 }
 .intro-sub {
   padding: 0.6em 1.1em;       /* two lines, broken after "adults" in index.html */
