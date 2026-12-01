@@ -16,6 +16,15 @@ const SENDER_NAME = "Nicole Laguerta";
 const SUBJECT = "Look at you go! 📸";
 const MESSAGE = "Thanks for striking a pose! Here's your photo from the installation.";
 
+// Your signature, copied from Gmail (Settings > Signature), shown under the photo
+const SIGNATURE_LINES = ["Nicole Laguerta", "Master of Fine Arts Student in Design", "University of California, Davis"];
+const SIGNATURE_HTML =
+  '<div style="font-family:\'Times New Roman\',Times,serif;color:#000;margin-top:16px">' +
+  '<div style="font-size:18px;font-weight:bold">Nicole Laguerta</div>' +
+  '<div style="font-size:14.67px">Master of Fine Arts Student in Design</div>' +
+  '<div style="font-size:14.67px">University of California, Davis</div>' +
+  '</div>';
+
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
 function doPost(e) {
@@ -37,8 +46,8 @@ function doPost(e) {
       to: to,
       subject: SUBJECT,
       name: SENDER_NAME,
-      body: MESSAGE,
-      htmlBody: `<p>${MESSAGE}</p><p><img src="cid:photo" alt="Your photo" style="max-width:100%"></p>`,
+      body: MESSAGE + "\n\n" + SIGNATURE_LINES.join("\n"),
+      htmlBody: `<p>${MESSAGE}</p><p><img src="cid:photo" alt="Your photo" style="max-width:100%"></p>${SIGNATURE_HTML}`,
       inlineImages: { photo: photo },
       attachments: [photo],
     });
