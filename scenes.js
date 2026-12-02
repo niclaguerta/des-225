@@ -32,7 +32,7 @@ const SCENES = [
   // the group of 8 designers closes each cycle
   // Solo scenes (Creative, Nurturing, Busy): one figure with its props, standing at full height
   // Very Creative
-  { name: "Creative Problem-Solving", sound: "paint-strokes", asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
+  { name: "Creative Problem-Solving", sound: "paint-strokes", boost: 3, asDrawn: true, floor: 797, figures: [{ icon: "painter" }] },
   // Floor across the widest part of the riders' feet (y = 597; the toe tips reach 612), so the feet
   // sit flat on the bottom edge. Like the old horse pose, the horses' legs go off screen.
   // Very Yeehaw

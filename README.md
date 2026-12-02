@@ -19,7 +19,7 @@ Each scene lasts 20 seconds. Change `SCENE_SECONDS` at the top of `script.js` to
 
 ## Sounds
 
-Each scene plays a short sound once when it starts (the `sound` in `scenes.js`, a file in `assets/sounds/`). A camera shutter sound plays with the flash when the photo is taken (`SHUTTER_BOOST` turns it up, since the recording is quiet). A soft blip marks each of the last 5 seconds before the photo (`TICK_VOLUME` sets how loud, `TICK_LENGTH` how long). Press **M** or the speaker button to mute or unmute. To make one sound louder or quieter, add `volume` to its scene (for example `volume: 0.5`); `SOUND_VOLUME` at the top of the sound section in `script.js` sets the overall level.
+Each scene plays a short sound once when it starts (the `sound` in `scenes.js`, a file in `assets/sounds/`). A camera shutter sound plays with the flash when the photo is taken (`SHUTTER_BOOST` turns it up, since the recording is quiet). A soft blip marks each of the last 5 seconds before the photo (`TICK_VOLUME` sets how loud, `TICK_LENGTH` how long). Press **M** or the speaker button to mute or unmute. To make one sound quieter, add `volume` to its scene (for example `volume: 0.5`). To make a quiet recording louder than full volume, add `boost` instead (for example `boost: 3`, used for the paint strokes); `SOUND_VOLUME` at the top of the sound section in `script.js` sets the overall level.
 
 Browsers don't play sound until someone has clicked or pressed a key on the page. At the exhibit, click anywhere or press a key once after opening the installation (and again after an auto-update reload if the sound doesn't come back). To skip this entirely, start Chrome with the `--autoplay-policy=no-user-gesture-required` option.
 

@@ -433,22 +433,29 @@ const shutterSound = Object.assign(new Audio("assets/sounds/shutter.mp3"), { pre
 const SHUTTER_START = 0.5; // seconds; the file opens with ~0.56s of silence, so skip it to click with the flash
 // The shutter recording is very quiet, and a plain <audio> can't go past 100%, so it runs through the
 // browser's audio mixer with this much extra gain (its loudest point is ~17% of full, so up to ~5 is safe).
+// A scene's "boost" in scenes.js does the same for that scene's own sounds.
 const SHUTTER_BOOST = 4;
 let shutterMixer = null;
-function boostShutter() {
+function boostThrough(audio, amount) {
+  const gain = shutterMixer.createGain();
+  gain.gain.value = amount;
+  shutterMixer.createMediaElementSource(audio).connect(gain).connect(shutterMixer.destination);
+}
+function boostSounds() {
   if (shutterMixer) return;
   try {
     shutterMixer = new AudioContext();
-    const gain = shutterMixer.createGain();
-    gain.gain.value = SHUTTER_BOOST;
-    shutterMixer.createMediaElementSource(shutterSound).connect(gain).connect(shutterMixer.destination);
+    boostThrough(shutterSound, SHUTTER_BOOST);
+    SCENES.forEach((scene) => {
+      if (scene.boost) sceneSounds(scene).forEach((s) => boostThrough(soundFile(s.name), scene.boost));
+    });
   } catch (err) {
-    shutterMixer = null; // no audio mixer: the shutter just plays at its normal level
+    shutterMixer = null; // no audio mixer: the sounds just play at their normal level
   }
 }
 // The mixer may only start after a click or key press, so set it up on the first one
 ["pointerdown", "keydown"].forEach((type) => document.addEventListener(type, () => {
-  boostShutter();
+  boostSounds();
   shutterMixer?.resume();
 }, true));
 
