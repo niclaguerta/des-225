@@ -125,8 +125,10 @@ function layoutAsDrawn(scene) {
   // so that line lands on the scene's floor. Handy when figures in one artwork stand at different heights.
   const dys = scene.figures.map((f) => (f.floor != null ? floor - f.floor : 0));
   const top = scene.top ?? Math.min(...icons.map((i, n) => i.box.y + dys[n]));
-  const h = scene.h || ICON_H;
-  const s = h / (floor - top);
+  // scene.stretch above 1 draws the figures that much taller without making them wider
+  const stretch = scene.stretch ?? 1;
+  const h = (scene.h || ICON_H) * stretch;
+  const s = (scene.h || ICON_H) / (floor - top), sy = s * stretch;
   const k = scene.spacing ?? 1;
   // fig.dx slides a figure sideways (artwork units), e.g. to close the gap left by a removed figure
   const shifts = scene.figures.map((f) => f.dx ?? 0);
@@ -135,7 +137,7 @@ function layoutAsDrawn(scene) {
   const placed = icons.map((i, n) => {
     const cx = i.box.x + i.box.width / 2 + shifts[n];
     const dx = shifts[n] + (cx - mid) * (k - 1); // own shift, then move the centre toward the middle
-    const m = [s, 0, 0, s, 0, s * (dys[n] - floor)];
+    const m = [s, 0, 0, sy, 0, sy * (dys[n] - floor)];
     return { d: i.d, rule: i.rule, m, x: s * dx, x0: s * (i.box.x + dx), x1: s * (i.box.x + i.box.width + dx) };
   });
   return {

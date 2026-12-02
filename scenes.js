@@ -23,6 +23,9 @@
   bleed (0 to about 0.1) lets the outer ends of a wide group run off the left and right edges, like
     the horses' legs run off the bottom; that makes the whole scene bigger.
 
+  stretch (with asDrawn): above 1 draws the figures that much taller without making them wider,
+    e.g. 1.12 = 12% taller. For a wide group that can't get any bigger without running off the sides.
+
   fullWidth: true lets a wide, short scene use the whole screen width instead of keeping clear of
   the timer's column. Only use it when the figures stay well below the timer.
 */
@@ -98,7 +101,7 @@ const SCENES = [
   // One shape: the 8 designers touch in the artwork, so spacing can't squeeze them further.
   // bleed lets the two outer designers run partly off the sides so the group can be bigger.
   // Very Serious Designers
-  { name: "Distinguished Design Professionals", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, bleed: 0.08, figures: [
+  { name: "Distinguished Design Professionals", sound: "yay", asDrawn: true, fullWidth: true, floor: 822, bleed: 0.08, stretch: 1.12, figures: [
       { icon: "designersGroup" },
   ]},
 ];
