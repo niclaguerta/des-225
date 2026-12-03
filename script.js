@@ -1,7 +1,7 @@
 /* ============================================================
    Scenes: show silhouettes, switch with ← →, auto-advance timer
    ============================================================ */
-const SCENE_SECONDS = 20;
+const SCENE_SECONDS = 15;
 const COUNTDOWN = 5;      // the last seconds of each scene count down to a webcam photo
 const PHOTO_SECONDS = 6;  // how long the photo stays up before the next scene
 // When the countdown ends, the timer, countdown and preview are hidden first, and the photo is taken

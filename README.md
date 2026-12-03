@@ -15,7 +15,7 @@ The page opens on a title page ("ACT YOUR AGE!") with a one-line how-to. Click *
 | F | Fullscreen (Esc to exit) |
 | M, or the 🔈 button (top right) | Mute / unmute all the sounds |
 
-Each scene lasts 20 seconds. Change `SCENE_SECONDS` at the top of `script.js` to adjust.
+Each scene lasts 15 seconds. Change `SCENE_SECONDS` at the top of `script.js` to adjust.
 
 ## Sounds
 
